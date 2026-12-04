@@ -52,7 +52,7 @@ done
 #   [vars]
 #   rex_expose = "http"
 # tailscale: the server joins the tailnet as a device of its own. Its first
-#   sign-in takes a one-time auth key from TS_AUTHKEY.
+#   sign-in takes a one-time auth key from TS_AUTHKEY, or else from fnox.
 # http: plain HTTP. Anyone who can reach the port gets a shell as you, without
 #   signing in, so only for a network you control.
 [vars]

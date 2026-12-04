@@ -13,13 +13,21 @@ idle_timeout = "8h"
 # which made `pi install npm:...` fail with
 #   npm error 403 403 Forbidden - GET https://registry.npmjs.org/...
 # The domains here are tunneled as they are, without credentials or inspection:
-# package registries and code hosting. Everything else stays blocked.
+# pi's own catalog/update endpoints, OAuth-authenticated providers (OpenAI via
+# ChatGPT sign-in), package registries, and code hosting. Everything else stays
+# blocked.
 # Missing one? Add it, then restart pi: the proxy reads this file when it starts.
 # `fnox proxy rules` shows the result.
 # This is a guardrail, not a sandbox: a program that ignores HTTPS_PROXY still
 # connects directly, unless `sandbox = true` (needs bwrap).
 [proxy]
 allow_domains = [
+  # pi: remote model catalogs (/api/models/providers/*) and update checks
+  "pi.dev",
+  # OpenAI via ChatGPT OAuth (login/refresh + Responses API + Codex backend)
+  "auth.openai.com",
+  "api.openai.com",
+  "chatgpt.com",
   # npm, pnpm, bun
   "registry.npmjs.org",
   # git, gh, GitHub release downloads (mise, aqua)
@@ -90,3 +98,4 @@ VERCEL_TOKEN = { provider = "doppler", value = "VERCEL_TOKEN" }
 VERCEL_TEAM_ID = { provider = "doppler", value = "VERCEL_TEAM_ID" }
 MODAL_TOKEN_ID = { provider = "doppler", value = "MODAL_TOKEN_ID" }
 MODAL_TOKEN_SECRET = { provider = "doppler", value = "MODAL_TOKEN_SECRET" }
+TS_AUTHKEY= { provider = "doppler", value = "TS_AUTHKEY" }

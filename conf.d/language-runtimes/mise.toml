@@ -9,4 +9,7 @@ python = "3.13"
 UV_MANAGED_PYTHON = "0"
 UV_PYTHON_DOWNLOAD = "0"
 UV_SYSTEM_CERTS = "1"
-NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt"
+# Trust the OS CA store (Zscaler on WSL/Linux, Keychain on macOS) without
+# setting NODE_EXTRA_CA_CERTS, which mise wrappers would re-apply and overwrite
+# `fnox proxy run`'s session CA bundle with.
+NODE_USE_SYSTEM_CA = "1"
