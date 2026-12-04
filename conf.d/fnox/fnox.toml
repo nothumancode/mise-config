@@ -7,6 +7,40 @@ config = "dev"
 enabled = true
 idle_timeout = "8h"
 
+# pi runs behind this proxy (`fnox proxy run -- pi`, ../pi/mise.toml), and so
+# does everything it starts: `pi install` (npm), git, mise, uv, ... Requests to
+# a domain no rule below covers are refused (egress = "strict", the default),
+# which made `pi install npm:...` fail with
+#   npm error 403 403 Forbidden - GET https://registry.npmjs.org/...
+# The domains here are tunneled as they are, without credentials or inspection:
+# package registries and code hosting. Everything else stays blocked.
+# Missing one? Add it, then restart pi: the proxy reads this file when it starts.
+# `fnox proxy rules` shows the result.
+# This is a guardrail, not a sandbox: a program that ignores HTTPS_PROXY still
+# connects directly, unless `sandbox = true` (needs bwrap).
+[proxy]
+allow_domains = [
+  # npm, pnpm, bun
+  "registry.npmjs.org",
+  # git, gh, GitHub release downloads (mise, aqua)
+  "github.com",
+  "api.github.com",
+  "codeload.github.com",
+  "*.githubusercontent.com",
+  "leadforensics.ghe.com",
+  "*.leadforensics.ghe.com",
+  # mise
+  "mise.jdx.dev",
+  "mise-versions.jdx.dev",
+  "nodejs.org",
+  # python: uv, pip
+  "pypi.org",
+  "files.pythonhosted.org",
+  # rust: cargo
+  "index.crates.io",
+  "static.crates.io",
+]
+
 
 # In `paths`, `*` matches one path segment and `**` any number: "/v1/*" lets
 # /v1/models through but not /v1/messages/count_tokens.
