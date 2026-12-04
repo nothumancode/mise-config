@@ -1,0 +1,6 @@
+# `vercel` on the terminal's own background (for translucent terminals).
+inherits = "vercel"
+
+"ui.background" = { fg = "gray-1000" }
+"ui.bufferline" = { fg = "gray-700" }
+"ui.bufferline.background" = {}

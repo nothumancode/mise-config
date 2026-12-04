@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "radius": {
+      "type": "http",
+      "url": "https://radius.pi.dev/mcp",
+      "auth": { "provider": "radius" }
+    }
+  }
+}

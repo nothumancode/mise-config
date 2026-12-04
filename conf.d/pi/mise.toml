@@ -10,3 +10,4 @@ env = { RUST_LOG = "error" }
 "~/.pi/agent/settings.json" = "settings.json"
 "~/.pi/agent/model.json" = "models.json"
 "~/.pi/agent/open-tui.json" = "open-tui.json"
+"~/.pi/agent/mcp.json" = "mcp.json"

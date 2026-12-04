@@ -42,6 +42,11 @@ nufmt = "latest"
 marksman = "latest"
 prettier = "latest"
 
+# for git commit messages, lazygit, herdr's scrollback editor (prefix e), ...
+[env]
+EDITOR = "hx"
+VISUAL = "hx"
+
 [shell_alias]
 vi = "hx"
 vim = "hx"

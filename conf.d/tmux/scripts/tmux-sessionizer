@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Fuzzy-pick a running tmux session or a git repo and switch to it, creating
+# the repo's session on first use. Bound to `prefix f`; from a plain shell it
+# attaches instead.
+#   TMUX_SESSIONIZER_ROOTS  space-separated directories to search (default: $HOME)
+#   TMUX_SESSIONIZER_DEPTH  how deep to look for .git (default: 4)
+set -euo pipefail
+
+read -r -a roots <<<"${TMUX_SESSIONIZER_ROOTS:-$HOME}"
+depth=${TMUX_SESSIONIZER_DEPTH:-4}
+
+candidates() {
+  tmux list-sessions -F '● #{session_name}' 2>/dev/null || true
+  fd --hidden --type d --type f --max-depth "$depth" --prune --format '{//}' \
+    --exclude node_modules --exclude .cache --exclude .local --exclude .npm \
+    --exclude .cargo --exclude .rustup --exclude .bun --exclude .venv \
+    '^\.git$' "${roots[@]}" 2>/dev/null | sort -u | sed "s|^$HOME|~|"
+}
+
+choice=$(candidates | fzf --reverse --no-sort --info=inline-right \
+  --prompt='▲ ' --pointer='›' --gutter=' ' --header='session or repo' \
+  --color='fg:#a1a1a1,fg+:#ededed,bg+:#1a1a1a,hl:#52a8ff,hl+:#52a8ff,gutter:-1' \
+  --color='prompt:#ededed,pointer:#ededed,info:#666666,header:#666666,border:#2e2e2e') || exit 0
+
+if [[ $choice == "● "* ]]; then
+  name=${choice#● }
+else
+  dir=${choice/#\~/$HOME}
+  name=$(basename "$dir" | tr '.:' '__')
+  tmux has-session -t "=$name" 2>/dev/null || tmux new-session -d -s "$name" -c "$dir"
+fi
+
+if [[ -n ${TMUX:-} ]]; then
+  tmux switch-client -t "=$name"
+else
+  exec tmux attach-session -t "=$name"
+fi

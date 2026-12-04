@@ -5,3 +5,10 @@ modal = "pipx:modal"
 [tools]
 sandbox = "latest"
 modal = "latest"
+
+# passes DOPPLER_TOKEN into sandboxes, see the script
+[wrappers.sandbox]
+command = "sandbox-wrapper"
+
+[dotfiles]
+"~/.local/bin/sandbox-wrapper" = { source = "scripts/sandbox-wrapper", mode = "symlink" }
