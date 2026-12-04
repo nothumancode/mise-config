@@ -6,4 +6,4 @@ oh-my-posh = "latest"
 "~/.config/bash/rc.bash" = { source = "rc.bash", mode = "symlink" }
 "~/.config/oh-my-posh/vercel.omp.toml" = { source = "vercel.omp.toml", mode = "symlink" }
 # vi mode, history, completion, fzf, prompt: on top of Debian's ~/.bashrc
-"~/.bashrc/source-rc" = { line = "[[ -f ~/.config/bash/rc.bash ]] && . ~/.config/bash/rc.bash" }
+"~/.bashrc/source-rc" = { line = "[[ -f ~/.config/bash/rc.bash ]] && . ~/.config/bash/rc.bash", position = "prepend" }

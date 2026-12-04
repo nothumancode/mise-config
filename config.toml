@@ -30,5 +30,8 @@ auto = true
 ll = "ls -l"
 bs = "bootstrap"
 
+[bootstrap.mise_shell_activate]
+bash_profile = "shims"
+
 [dotfiles]
 "~/.local/bin/bootstrap" = { source = "scripts/bootstrap", mode = "symlink" }
