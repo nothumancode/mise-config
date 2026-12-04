@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+#MISE description="Login to leadforensics.ghe.com via the 'gh' CLI"
+#MISE tools={gh="latest", doppler="latest"}
+#MISE sources=[
+#MISE   "{{ env.HOME }}/.config/gh/hosts.yml",
+#MISE   "{{ env.HOME }}/.gitconfig",
+#MISE   "{{ env.HOME }}/.local/share/mise/installs/gh/*/gh_*/bin/gh",
+#MISE ]
+# Skipped by mise while none of the sources changed since the last successful
+# run (login state, git credential helper, installed gh versions).
+# Force a rerun with: mise run --force ghe:setup
+set -euo pipefail
+
+host=leadforensics.ghe.com
+
+if gh auth status -h "$host" >/dev/null 2>&1; then
+  echo "already logged in to $host"
+else
+  doppler secrets get GH_ENTERPRISE_TOKEN -p default -c dev --plain | gh auth login -h "$host" --with-token
+fi
+
+# setup-git pins the absolute gh path; only (re)write it when it differs
+want="!$(realpath "$(command -v gh)") auth git-credential"
+have=$(git config --global --get-all "credential.https://$host.helper" | tail -n1 || true)
+if [[ "$have" == "!"* ]]; then
+  have_bin=${have#!}; have_bin=${have_bin%% *}
+  have="!$(realpath -q "$have_bin" || echo "$have_bin") auth git-credential"
+fi
+if [[ "$have" != "$want" ]]; then
+  gh auth setup-git -h "$host"
+fi

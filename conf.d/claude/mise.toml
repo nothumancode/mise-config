@@ -1,0 +1,13 @@
+[tools]
+claude = "latest"
+
+[env]
+IS_SANDBOX = "1"
+
+[wrappers.claude]
+command = "claude-wrapper"
+
+[dotfiles]
+"~/.claude.json/onboarding" = { source = ".claude.json", merge = "missing" }
+"~/.claude/settings.json" = { source = "settings.json", mode = "symlink" }
+"~/.local/bin/claude-wrapper" = { source = "scripts/claude-wrapper", mode = "symlink" }

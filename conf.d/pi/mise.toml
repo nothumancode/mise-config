@@ -1,0 +1,5 @@
+[tools]
+pi = "latest"
+
+[dotfiles]
+"~/.pi/agent/settings.json" = { source = "settings.json", mode = "symlink" }

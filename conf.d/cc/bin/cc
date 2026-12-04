@@ -1,0 +1,3 @@
+#!/bin/sh
+# C compiler/linker backed by `zig cc` (via cargo-zigbuild's arg filtering).
+exec cargo-zigbuild zig cc -- -g -fno-sanitize=all -target "$(uname -m)-linux-gnu" "$@"

@@ -1,0 +1,151 @@
+# Overrides on top of helix's built-in languages.toml (deep-merged per language).
+# Check the result with `hx --health <language>`.
+#
+# Grammars: helix releases ship prebuilt tree-sitter grammars + matching queries
+# in runtime/grammars (bash, nu, nix, markdown(+inline), rust, typescript, tsx,
+# javascript, python, toml, ... are all there). Don't override `[[grammar]]`
+# sources for those: a grammar rev that differs from the bundled queries breaks
+# highlighting once `hx --grammar build` is run. Only add `[[grammar]]` entries
+# for languages helix doesn't ship.
+
+# --------------------------------------------------------------------- python
+[[language]]
+name = "python"
+scope = "source.python"
+injection-regex = "py(thon)?"
+file-types = ["py", "pyi", "py3", "pyw", "ptl", "rpy", "cpy", "ipy", "pyt", { glob = ".python_history" }, { glob = ".pythonstartup" }, { glob = ".pythonrc" }, { glob = "*SConstruct" }, { glob = "*SConscript" }, { glob = "*sconstruct" }]
+shebangs = ["python", "uv"]
+roots = ["pyproject.toml", "setup.py", "poetry.lock", "pyrightconfig.json"]
+comment-token = "#"
+language-servers = ["ty", "ruff", "jedi", "pylsp", "zuban"]
+indent = { tab-width = 4, unit = "    " }
+
+# ----------------------------------------------------------------------- toml
+[[language]]
+name = "toml"
+file-types = [
+  "toml",
+  { glob = "pdm.lock" },
+  { glob = "poetry.lock" },
+  { glob = "Cargo.lock" },
+  { glob = "uv.lock" },
+  { glob = "containers.conf" },
+  { glob = "containers.conf.d/*.conf" },
+  { glob = "containers.conf.modules/*.conf" },
+  { glob = "mounts.conf" },
+  { glob = "policy.conf" },
+  { glob = "registries.conf" },
+  { glob = "storage.conf" },
+  { glob = "staticcheck.conf" },
+]
+language-servers = ["taplo"]
+indent = { tab-width = 2, unit = "  " }
+auto-format = true
+
+# ------------------------------------------------------ typescript/javascript
+# TypeScript 7 (native/Go) has a built-in LSP: completion, inlay hints,
+# formatting, code actions, ... typescript-language-server can't be used with
+# it (it needs tsserver.js, which TS 7 doesn't ship anymore).
+# A project-local `node_modules/typescript` is not used; the global TS 7 is.
+[[language]]
+name = "typescript"
+language-servers = ["tsgo"]
+auto-format = true
+
+[[language]]
+name = "tsx"
+language-servers = ["tsgo"]
+auto-format = true
+
+[[language]]
+name = "javascript"
+language-servers = ["tsgo"]
+auto-format = true
+
+[[language]]
+name = "jsx"
+language-servers = ["tsgo"]
+auto-format = true
+
+[language-server.tsgo]
+command = "tsc"
+args = ["--lsp", "--stdio"]
+
+# Inlay hints use the VS Code setting names, served via workspace/configuration.
+[language-server.tsgo.config.typescript.inlayHints]
+parameterNames = { enabled = "all", suppressWhenArgumentMatchesName = false }
+parameterTypes = { enabled = true }
+variableTypes = { enabled = true, suppressWhenTypeMatchesName = false }
+propertyDeclarationTypes = { enabled = true }
+functionLikeReturnTypes = { enabled = true }
+enumMemberValues = { enabled = true }
+
+[language-server.tsgo.config.javascript.inlayHints]
+parameterNames = { enabled = "all", suppressWhenArgumentMatchesName = false }
+parameterTypes = { enabled = true }
+variableTypes = { enabled = true, suppressWhenTypeMatchesName = false }
+propertyDeclarationTypes = { enabled = true }
+functionLikeReturnTypes = { enabled = true }
+enumMemberValues = { enabled = true }
+
+# ----------------------------------------------------------------------- bash
+# bash-language-server runs shellcheck for diagnostics; shfmt formats.
+[[language]]
+name = "bash"
+language-servers = ["bash-language-server"]
+formatter = { command = "shfmt", args = ["--indent", "2", "--case-indent", "--filename", "%{buffer_name}"] }
+auto-format = true
+
+[language-server.bash-language-server]
+command = "bash-language-server"
+args = ["start"]
+
+# -------------------------------------------------------------------- nushell
+[[language]]
+name = "nu"
+language-servers = ["nu-lsp"]
+formatter = { command = "nufmt", args = ["--stdin"] }
+auto-format = true
+
+[language-server.nu-lsp]
+command = "nu"
+args = ["--lsp"]
+
+# ------------------------------------------------------------------------ nix
+[[language]]
+name = "nix"
+language-servers = ["nil"]
+formatter = { command = "nixfmt", args = ["-"] }
+auto-format = true
+
+[language-server.nil]
+command = "nil"
+
+[language-server.nil.config.nil]
+formatting.command = ["nixfmt", "-"]
+
+# ------------------------------------------------------------------- markdown
+[[language]]
+name = "markdown"
+language-servers = ["marksman"]
+formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+auto-format = true
+
+[language-server.marksman]
+command = "marksman"
+args = ["server"]
+# marksman is a .NET app; libicu isn't installed on this host.
+environment = { DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1" }
+
+# ----------------------------------------------------------------------- rust
+# rust-analyzer + rustfmt come from the rustup toolchain (mise `rust` tool).
+[[language]]
+name = "rust"
+language-servers = ["rust-analyzer"]
+auto-format = true
+
+[language-server.rust-analyzer.config]
+check.command = "clippy"
+inlayHints.closingBraceHints.minLines = 10
+inlayHints.closureReturnTypeHints.enable = "with_block"
+inlayHints.lifetimeElisionHints.enable = "skip_trivial"

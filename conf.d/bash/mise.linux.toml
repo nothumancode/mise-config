@@ -1,0 +1,4 @@
+[dotfiles]
+"~/.bash_profile/source-bashrc" = {
+  line = "[[ -f ~/.bashrc ]] && . ~/.bashrc"
+}

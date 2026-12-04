@@ -1,0 +1,3 @@
+#!/bin/sh
+# C++ compiler/linker backed by `zig c++` (via cargo-zigbuild's arg filtering).
+exec cargo-zigbuild zig c++ -- -g -fno-sanitize=all -target "$(uname -m)-linux-gnu" "$@"

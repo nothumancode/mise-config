@@ -1,0 +1,22 @@
+[tools]
+delta = "latest"
+difftastic = "latest"
+gh = "latest"
+hunk = "latest"
+git-lfs = "latest"
+lazygit = "latest"
+
+[shell_alias]
+gs = "git status"
+gd = "hunk diff"
+gc = "git commit"
+gp = "git push"
+
+[dotfiles]
+"~/.config/git/config" = "config"
+# Without this file, git would write `git config --global` through the link above, into this repository.
+"~/.gitconfig" = { content = "# Machine-local git settings (`git config --global`). Shared settings: ~/.config/git/config.\n", create_if_missing = true }
+"~/.config/git/ignore" = "ignore"
+"~/.config/lazygit/config.yml" = "lazygit.yml"
+# gh rewrites its config (`gh config set`, `gh alias set`): own these keys, leave the rest.
+"~/.config/gh/config.yml/home" = { source = "gh.yml", merge = true }

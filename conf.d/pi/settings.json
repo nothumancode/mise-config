@@ -1,0 +1,10 @@
+{
+  "defaultThinkingLevel": "high",
+  "scopedModels": [
+    "openai/gpt-6.2-astra",
+    "openai/gpt-6.2-sol",
+    "openrouter/anthropic/claude-opus-5.5",
+    "openrouter/anthropic/claude-sonnet-5.5",
+    "openrouter/anthropic/claude-haiku-5.5"
+  ]
+}

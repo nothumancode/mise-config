@@ -1,0 +1,63 @@
+# Helix editor + per-language tooling (grammar / LSP / formatter).
+# Helix config itself lives in ./dotfiles and is symlinked to ~/.config/helix.
+# Tree-sitter grammars ship prebuilt with the helix release (runtime/grammars),
+# see `hx --health <lang>`.
+
+[tool_alias]
+typescript = "npm:typescript"
+bash-language-server = "npm:bash-language-server"
+prettier = "npm:prettier"
+nufmt = "github:nushell/nufmt"
+nixfmt = "github:NixOS/nixfmt"
+
+[tools]
+helix = "latest"
+
+# -- runtimes needed by the tooling below --
+# node 25+ official builds link against libatomic.so.1 which isn't installed
+# on this host, so stay on the 24.x LTS line.
+node = "24"
+
+# -- toml --
+taplo = "latest"
+tombi = "latest"
+
+# -- python --
+ty = "latest"
+
+# -- typescript / javascript --
+# TypeScript 7 is the native (Go) compiler and ships its own LSP (`tsc --lsp`).
+# typescript-language-server needs tsserver.js, which TS 7 no longer has.
+typescript = "latest"
+
+# -- bash --
+bash-language-server = "latest" # uses shellcheck for diagnostics
+shellcheck = "latest"
+shfmt = "latest"
+
+# -- nushell --
+nushell = "latest" # LSP: `nu --lsp`
+nufmt = "latest"
+
+# -- nix --
+# nil has no prebuilt releases: built from source with cargo (linker from
+# conf.d/cc). Its build script needs `nix` to dump the builtins list, so a
+# static nix CLI (hydra build, no daemon/store needed) is installed as well.
+"http:nix" = { version = "2.36.1", url = "https://hydra.nixos.org/build/355960730/download-by-type/file/binary-dist", bin = "nix" }
+"cargo:https://github.com/oxalica/nil" = { version = "tag:2026-07-23", crate = "nil", depends = ["rust", "http:nix", "zig", "github:rust-cross/cargo-zigbuild"] }
+nixfmt = "latest"
+
+# -- markdown --
+marksman = "latest"
+prettier = "latest"
+
+# -- rust --
+rust = { version = "stable", components = "rustfmt,clippy,rust-analyzer" }
+
+[shell_alias]
+vi = "hx"
+vim = "hx"
+nvim = "hx"
+
+[dotfiles]
+"~/.config/helix" = { source = "dotfiles", mode = "symlink-each" }

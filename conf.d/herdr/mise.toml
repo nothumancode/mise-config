@@ -1,0 +1,5 @@
+[tools]
+herdr = "latest"
+
+[dotfiles]
+"~/.pi/agent/extensions/herdr-agent-state.ts" = { source = "herdr-agent-state.ts", mode = "symlink" }

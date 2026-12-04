@@ -1,0 +1,8 @@
+#!/usr/bin/env -S usage bash
+#USAGE flag "-f --force" help="Forcefully overwrite dotfiles"
+
+if [ "$usage_force" = "true" ]; then
+  mise bootstrap --yes --force-dotfiles
+else
+  mise bootstrap --yes
+fi

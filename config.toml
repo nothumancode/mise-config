@@ -1,0 +1,28 @@
+[tools]
+fd = "latest"
+fzf = "latest"
+ripgrep = "latest"
+usage = "latest"
+
+# run sequentially (not `depends`) so both don't write gh's hosts.yml at once
+[tasks.bootstrap]
+description = "Machine setup run by `mise bootstrap`"
+run = [
+  { task = "gh:setup" },
+  { task = "ghe:setup" },
+]
+
+[settings]
+experimental = true
+minimum_release_age = "0s"
+install_layout = "auto"
+
+[settings.self_update]
+auto = true
+
+[shell_alias]
+ll = "ls -l"
+bs = "bootstrap"
+
+[dotfiles]
+"~/.local/bin/bootstrap" = { source = "scripts/bootstrap", mode = "symlink" }

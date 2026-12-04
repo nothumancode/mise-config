@@ -1,0 +1,11 @@
+# C toolchain for hosts without gcc/binutils (cargo linking, build.rs, cc crate,
+# `cargo install`, ...). zig provides the compiler + glibc headers/crt files,
+# cargo-zigbuild filters rustc's linker args into something `zig cc` accepts.
+# Shims in ./bin (cc, c++, ar, ranlib) are put on PATH.
+
+[tools]
+zig = "latest"
+"github:rust-cross/cargo-zigbuild" = "latest"
+
+[env]
+_.path = ["{{config_root}}/bin"]

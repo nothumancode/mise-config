@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS": "100000"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "model": "claude-opus-5-5",
+  "enableWorkflows": true,
+  "bashEditDiffEnabled": true,
+  "outputStyle": "Concise",
+  "spinnerTipsEnabled": false,
+  "promptCacheTtl": "1h",
+  "subagentPromptCacheTtl": "1h",
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    },
+    "claude-mythos-5-2": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "autoCompactWindow": 400000,
+  "awaySummaryEnabled": true,
+  "tui": "fullscreen",
+  "channelsEnabled": true,
+  "autoMemoryEnabled": true,
+  "showThinkingSummaries": true,
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark",
+  "autoCompactEnabled": true,
+  "idleCompaction": true,
+  "autoScrollEnabled": true,
+  "showTurnDuration": true,
+  "terminalProgressBarEnabled": true,
+  "advisor": "fable",
+  "copyOnSelect": true,
+  "hooks": {"SessionStart":[{"matcher":"^(startup|resume|clear|compact|fork)$","hooks":[{"type":"command","command":"bash '/home/rodat/.claude/hooks/herdr-agent-state.sh' session","timeout":10}]}]}
+}

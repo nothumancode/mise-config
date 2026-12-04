@@ -1,0 +1,6 @@
+[bootstrap.packages]
+"apt:curl" = "latest"
+"apt:gnupg" = "latest"
+"apt:coreutils" = "latest"
+"apt:gawk" = "latest"
+"apt:sed" = "latest"
