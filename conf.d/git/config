@@ -22,6 +22,10 @@
 [fetch]
         prune = true
 
+[pull]
+        # diverged branches: merge (no rebase), instead of refusing to pull
+        rebase = false
+
 [push]
         default = simple
         autoSetupRemote = true
