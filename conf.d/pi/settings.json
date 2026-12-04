@@ -17,5 +17,6 @@
     "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.9"
   },
   "defaultProvider": "openrouter",
-  "defaultModel": "~anthropic/claude-opus-latest"
+  "defaultModel": "~anthropic/claude-opus-latest",
+  "deviceId": "06d4bd49-6ddb-479a-94cb-6a4d92cf639c"
 }
