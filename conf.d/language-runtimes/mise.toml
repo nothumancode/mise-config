@@ -1,0 +1,12 @@
+[tools]
+node = "latest"
+bun = "latest"
+pnpm = "latest"
+uv = "latest"
+python = "3.13"
+
+[env]
+UV_MANAGED_PYTHON = "0"
+UV_PYTHON_DOWNLOAD = "0"
+UV_SYSTEM_CERTS = "1"
+NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt"

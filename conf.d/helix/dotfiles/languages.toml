@@ -21,6 +21,11 @@ language-servers = ["ty", "ruff", "jedi", "pylsp", "zuban"]
 indent = { tab-width = 4, unit = "    " }
 
 # ----------------------------------------------------------------------- toml
+# tombi: completion, hover docs and validation from JSON schemas (SchemaStore
+#   catalog: mise.toml, Cargo.toml, pyproject.toml, ...; or `#:schema <url>`
+#   as the first line, or a tombi.toml, see ~/.config/mise/tombi.toml).
+# taplo: formatting only. Its schema support can't fetch anything here: it
+#   only trusts its bundled CA roots, not the Zscaler TLS proxy's CA.
 [[language]]
 name = "toml"
 file-types = [
@@ -38,7 +43,10 @@ file-types = [
   { glob = "storage.conf" },
   { glob = "staticcheck.conf" },
 ]
-language-servers = ["taplo"]
+language-servers = [
+  { name = "tombi", except-features = ["format"] },
+  { name = "taplo", only-features = ["format"] },
+]
 indent = { tab-width = 2, unit = "  " }
 auto-format = true
 

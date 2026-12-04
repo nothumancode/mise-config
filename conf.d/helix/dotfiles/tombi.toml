@@ -1,0 +1,6 @@
+# Tombi (TOML language server) settings for the helix config, symlinked into
+# ~/.config/helix with the rest of this directory. Helix's config has no JSON
+# schema, but tombi resolves the symlinks, and the SchemaStore catalog's mise
+# pattern `**/mise/conf.d/*.toml` then matches these files, flagging every key.
+[schema]
+enabled = false

@@ -1,0 +1,7 @@
+[tool_alias]
+sandbox = "npm:sandbox"
+modal = "pipx:modal"
+
+[tools]
+sandbox = "latest"
+modal = "latest"
