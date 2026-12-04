@@ -11,7 +11,21 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "claude-opus-5-5",
+  "model": "opus",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/home/rodat/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "enableWorkflows": true,
   "bashEditDiffEnabled": true,
   "outputStyle": "Concise",
@@ -44,6 +58,5 @@
   "showTurnDuration": true,
   "terminalProgressBarEnabled": true,
   "advisor": "fable",
-  "copyOnSelect": true,
-  "hooks": {"SessionStart":[{"matcher":"^(startup|resume|clear|compact|fork)$","hooks":[{"type":"command","command":"bash '/home/rodat/.claude/hooks/herdr-agent-state.sh' session","timeout":10}]}]}
+  "copyOnSelect": true
 }

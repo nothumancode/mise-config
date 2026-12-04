@@ -16,14 +16,15 @@ host=leadforensics.ghe.com
 if gh auth status -h "$host" >/dev/null 2>&1; then
   echo "already logged in to $host"
 else
-  doppler secrets get GH_ENTERPRISE_TOKEN -p default -c dev --plain | gh auth login -h "$host" --with-token
+  doppler secrets get GITHUB_ENTERPRISE_TOKEN -p default -c dev --plain | gh auth login -h "$host" --with-token
 fi
 
 # setup-git pins the absolute gh path; only (re)write it when it differs
 want="!$(realpath "$(command -v gh)") auth git-credential"
 have=$(git config --global --get-all "credential.https://$host.helper" | tail -n1 || true)
 if [[ "$have" == "!"* ]]; then
-  have_bin=${have#!}; have_bin=${have_bin%% *}
+  have_bin=${have#!}
+  have_bin=${have_bin%% *}
   have="!$(realpath -q "$have_bin" || echo "$have_bin") auth git-credential"
 fi
 if [[ "$have" != "$want" ]]; then
