@@ -44,3 +44,24 @@ for other in /usr/local/bin/rex /usr/bin/rex; do
   fi
 done
 ''' }
+
+# Anyone who can reach port 7297 gets a shell as you, without signing in.
+[tasks."rex:http"]
+description = "Restart the Rex server with an anonymous HTTP listener on 0.0.0.0:7297"
+run = '''
+set -eu
+# The managed server (systemd socket, launchd agent) would answer first, and
+# `rex server start` does nothing while a server runs: stop it as well.
+# Back to the managed server: rex server stop, then
+# `systemctl --user start rex.socket` (Linux) or `mise bootstrap services apply` (macOS).
+if [ -d /run/systemd/system ]; then
+  systemctl --user stop rex.socket rex.service 2>/dev/null || true
+elif [ "$(uname -s)" = Darwin ]; then
+  launchctl bootout "gui/$(id -u)/dev.mise.rex" 2>/dev/null || true
+fi
+if rex server status --autostart=false >/dev/null 2>&1; then
+  rex server stop
+fi
+rex server start --extra-listen http://0.0.0.0:7297 --allow-anonymous
+rex server status --autostart=false | grep 'http://0.0.0.0:7297'
+'''
