@@ -1,8 +1,12 @@
 #!/usr/bin/env -S mise exec -- bash
 #MISE description="Activate the shell."
 
+sourced=''
 if [[ -f ~/.bashrc ]]; then
   source "$HOME/.bashrc"
+  sourced="bashrc"
 elif [[ -f ~/.zshrc ]]; then
   source "$HOME/.zshrc"
+  sourced="zshrc"
 fi
+echo "Sourced $sourced..."

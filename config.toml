@@ -12,6 +12,7 @@ run = [
   { task = "ghe:setup" },
   { task = "bash:completions" },
   { task = "bash:activate" },
+  { task = "doppler:setup" },
 ]
 
 [settings]

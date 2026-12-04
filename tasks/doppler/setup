@@ -1,0 +1,9 @@
+#!/usr/bin/env -S mise exec doppler -- bash
+#MISE description="Persists doppler token to local cache if DOPPLER_TOKEN is defined."
+
+if [[ ! -z "$DOPPLER_TOKEN" ]]; then
+  doppler configure set token --no-read-env --silent --scope "/" "$DOPPLER_TOKEN"
+  echo "doppler token persisted locally..."
+else
+  echo "set DOPPLER_TOKEN env var for local persistence of the token..."
+fi
