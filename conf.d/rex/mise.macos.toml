@@ -1,0 +1,14 @@
+# macOS: `rex server install` supports only Linux and Windows, so launchd
+# keeps the server running: ~/Library/LaunchAgents/dev.mise.rex.plist, from
+# login on. It uses the default socket and state directory
+# (~/Library/Application Support/rex), the ones every rex command looks for.
+# Rex for Mac runs a server of its own: leave this out on a Mac that has it.
+#   logs:     rex server logs
+#   upgrade:  rex server stop   (launchd starts the new version)
+#   undo:     mise bootstrap services remove rex
+[bootstrap.services.rex]
+scope = "user"
+description = "Rex server"
+command = "~/.local/bin/rex server run --log-format text"
+restart = "always"
+requires_tools = true

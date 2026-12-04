@@ -10,7 +10,7 @@ read -r -a roots <<<"${TMUX_SESSIONIZER_ROOTS:-$HOME}"
 depth=${TMUX_SESSIONIZER_DEPTH:-4}
 
 candidates() {
-  tmux list-sessions -F '● #{session_name}' 2>/dev/null || true
+  tmux list-sessions -F '• #{session_name}' 2>/dev/null || true
   fd --hidden --type d --type f --max-depth "$depth" --prune --format '{//}' \
     --exclude node_modules --exclude .cache --exclude .local --exclude .npm \
     --exclude .cargo --exclude .rustup --exclude .bun --exclude .venv \
@@ -18,12 +18,12 @@ candidates() {
 }
 
 choice=$(candidates | fzf --reverse --no-sort --info=inline-right \
-  --prompt='▲ ' --pointer='›' --gutter=' ' --header='session or repo' \
+  --prompt='› ' --pointer='›' --gutter=' ' --header='session or repo' \
   --color='fg:#a1a1a1,fg+:#ededed,bg+:#1a1a1a,hl:#52a8ff,hl+:#52a8ff,gutter:-1' \
   --color='prompt:#ededed,pointer:#ededed,info:#666666,header:#666666,border:#2e2e2e') || exit 0
 
-if [[ $choice == "● "* ]]; then
-  name=${choice#● }
+if [[ $choice == "• "* ]]; then
+  name=${choice#• }
 else
   dir=${choice/#\~/$HOME}
   name=$(basename "$dir" | tr '.:' '__')

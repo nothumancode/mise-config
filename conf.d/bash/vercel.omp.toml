@@ -1,25 +1,28 @@
-#:schema https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+#:schema https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/v33.4.2/themes/schema.json
 # oh-my-posh prompt, symlinked to ~/.config/oh-my-posh/vercel.omp.toml and
-# loaded by ./rc.bash. One line, after Vercel's own terminal theme
-# (vercel.com/geist/terminal); every segment but the path and ▲ shows only
-# when it has something to say:
+# loaded by ./rc.bash. One line in the Vercel/Geist palette; every segment
+# but the path and the prompt character shows only when it has something to say:
 #
-#   user@host ~/…/web/app main* ⇡1 ⇣2 (.venv) 4.2s ✗ 1 ▲
+#   user@host ~/../web/app main* ↑1 ↓2 (.venv) 4.2s × 1 ›
 #
 # Lightweight: no language/runtime version segments (each would spawn a
-# process on every prompt); git only reads what the template shows. Plain
-# Unicode, no Nerd Font glyphs. The vi mode shows as the cursor (./inputrc).
+# process on every prompt); git only reads what the template shows.
+# Only characters Codex Mono has: anything else is drawn from a fallback font,
+# overflows its cell and covers the next character. No Nerd Font glyphs.
+# The vi mode shows as the cursor (./inputrc).
+# Keys are snake_case in oh-my-posh 33; keep the schema tag above in step with
+# `oh-my-posh version` (`oh-my-posh config export` shows what it understood).
 # Find slow segments with `oh-my-posh debug`.
 
 version = 4
-finalspace = true
+final_space = true
 
 # mise installs and updates oh-my-posh
 [upgrade]
 notice = false
 auto = false
 
-[secondaryprompt]
+[secondary_prompt]
 foreground = "#666666"
 template = "· "
 
@@ -41,23 +44,22 @@ foreground = "#a1a1a1"
 template = "{{ .Path }} "
 [blocks.segments.options]
 style = "agnoster_short"
-maxdepth = 3
+max_depth = 3
 
 [[blocks.segments]]
 type = "git"
 style = "plain"
 foreground = "#8f8f8f"
-template = "{{ .HEAD }}{{ if or .Working.Changed .Staging.Changed }}<#ffb224>*</>{{ end }}{{ if gt .Ahead 0 }} <#52a8ff>⇡{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }} <#52a8ff>⇣{{ .Behind }}</>{{ end }} "
+template = "{{ .HEAD }}{{ if or .Working.Changed .Staging.Changed }}<#ffb224>*</>{{ end }}{{ if gt .Ahead 0 }} <#52a8ff>↑{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }} <#52a8ff>↓{{ .Behind }}</>{{ end }} "
 [blocks.segments.options]
-fetchstatus = true
-branchicon = ""
-commiticon = "@"
-tagicon = "#"
-rebaseicon = "rebase "
-cherrypickicon = "pick "
-reverticon = "revert "
-mergeicon = "merge "
-nocommitsicon = "no commits "
+branch_icon = ""
+commit_icon = "@"
+tag_icon = "#"
+rebase_icon = "rebase "
+cherry_pick_icon = "pick "
+revert_icon = "revert "
+merge_icon = "merge "
+no_commits_icon = "no commits "
 
 # active virtualenv only; no `python --version`
 [[blocks.segments]]
@@ -66,8 +68,7 @@ style = "plain"
 foreground = "#8f8f8f"
 template = "{{ if .Venv }}({{ .Venv }}) {{ end }}"
 [blocks.segments.options]
-displaymode = "environment"
-fetchversion = false
+display_mode = "environment"
 
 [[blocks.segments]]
 type = "executiontime"
@@ -83,10 +84,10 @@ style = "austin"
 type = "status"
 style = "plain"
 foreground = "#ff6166"
-template = "✗ {{ .String }} "
+template = "× {{ .String }} "
 
 [[blocks.segments]]
 type = "text"
 style = "plain"
 foreground = "#ededed"
-template = "▲"
+template = "›"

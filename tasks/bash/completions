@@ -25,6 +25,7 @@ gen() {
 gen mise mise completion bash
 gen gh gh completion -s bash
 gen herdr herdr completion bash
+gen rex rex completion bash
 gen oh-my-posh oh-my-posh completion bash
 gen uv uv generate-shell-completion bash
 gen uvx uvx --generate-shell-completion bash

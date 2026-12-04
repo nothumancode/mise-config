@@ -1,0 +1,19 @@
+# Linux and WSL: rex's own `rex server install` writes rex.socket and
+# rex.service to ~/.config/systemd/user, enables the socket, and turns on
+# lingering, so the server starts at boot and keeps running when you log out.
+# Its units handle what a plain service would not: socket activation (no
+# second, short-lived server), KillMode=mixed, OOMPolicy=continue.
+#   logs:     journalctl --user -u rex
+#   upgrade:  systemctl --user restart rex.service   (ends running programs)
+#   undo:     rex server uninstall
+# Without systemd (WSL without systemd=true in /etc/wsl.conf, containers),
+# every rex command starts a server for as long as it is in use.
+[bootstrap.hooks.post-tools]
+description = "Start the Rex server at boot (rex server install)"
+run = '''
+if [ ! -d /run/systemd/system ]; then
+  echo "rex: systemd is not running, so the server starts on demand only" >&2
+elif ! systemctl --user --quiet is-enabled rex.socket 2>/dev/null; then
+  "$HOME/.local/bin/rex" server install
+fi
+'''

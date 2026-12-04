@@ -91,7 +91,7 @@ if __rc_have fzf; then
   export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
   export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
   # Vercel palette, as in helix/tmux/herdr
-  export FZF_DEFAULT_OPTS="--layout=reverse --info=inline-right --prompt='▲ ' --pointer='›' --marker='+' --gutter=' '
+  export FZF_DEFAULT_OPTS="--layout=reverse --info=inline-right --prompt='› ' --pointer='›' --marker='+' --gutter=' '
     --color=fg:#a1a1a1,fg+:#ededed,bg+:#1a1a1a,hl:#52a8ff,hl+:#52a8ff,query:#ededed,gutter:-1
     --color=prompt:#ededed,pointer:#ededed,marker:#62c073,info:#666666,header:#666666,spinner:#666666
     --color=border:#2e2e2e,separator:#2e2e2e,scrollbar:#2e2e2e"
@@ -115,7 +115,7 @@ fi
 if ! declare -F _omp_hook >/dev/null; then
   # until `mise install` has fetched oh-my-posh: same look, minus git
   PROMPT_DIRTRIM=3
-  PS1='\[\e[38;2;161;161;161m\]\w \[\e[38;2;237;237;237m\]▲\[\e[0m\] '
+  PS1='\[\e[38;2;161;161;161m\]\w \[\e[38;2;237;237;237m\]›\[\e[0m\] '
 fi
 
 __rc_status() { return "$1"; }

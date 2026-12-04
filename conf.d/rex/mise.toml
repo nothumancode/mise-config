@@ -1,0 +1,46 @@
+# Rex server (https://www.superlogical.com/rex/docs): one `rex` binary is both
+# the server and the CLI. It comes from the same release archives as the
+# official `install.sh --user`, not the apt/dnf repository, so one entry
+# covers Linux, WSL and macOS without sudo. Like that install, it keeps a copy
+# at ~/.local/bin/rex: clients connecting over SSH look for rex there.
+# Keeping the server running: mise.linux.toml and mise.macos.toml.
+
+[tool_alias]
+rex = "http:rex"
+
+[tools.rex]
+version = "latest"
+os = ["linux", "macos"]
+# The release list has only the channel's current release, so `latest` follows
+# it. /stable/latest/ redirects to that release's files.
+version_list_url = "https://blob.superlogical.com/api/releases/rex/stable"
+version_json_path = ".version"
+version_date_expr = '[[fromJSON(body).version, fromJSON(body).createdAt]]'
+url = 'https://blob.superlogical.com/download/rex/stable/latest/rex-linux-{{ arch(x64="amd64") }}{{ libc(gnu="", musl="-musl") }}.tar.gz'
+platforms.macos-x64.url = "https://blob.superlogical.com/download/rex/stable/latest/rex-darwin-amd64.zip"
+platforms.macos-arm64.url = "https://blob.superlogical.com/download/rex/stable/latest/rex-darwin-arm64.zip"
+# sha256 from the same list. If the channel moved past `version`, the install
+# fails instead of saving the newer binary under the older version.
+checksum_url = "https://blob.superlogical.com/api/releases/rex/stable"
+checksum_expr = 'fromJSON(body).version == version ? "sha256:" + filter(fromJSON(body).artifacts, { #.filename == filename })[0].sha256 : "release list is at " + fromJSON(body).version + ", not " + version'
+# ~/.local/bin/rex is a new file on each upgrade (a hard link, or a copy across
+# filesystems), never a symlink: the service unit records the path it was
+# started from. A running server keeps its old version until it restarts.
+# rex-open is `rex open` under the one-word name that $BROWSER needs.
+postinstall = { when = "always", run = '''
+set -eu
+src="$MISE_TOOL_INSTALL_PATH/rex"
+bin="$HOME/.local/bin"
+mkdir -p "$bin"
+if ! { [ "$src" -ef "$bin/rex" ] || cmp -s "$src" "$bin/rex"; }; then
+  ln -f "$src" "$bin/.rex.new" 2>/dev/null || cp -f "$src" "$bin/.rex.new"
+  mv -f "$bin/.rex.new" "$bin/rex"
+  echo "rex $MISE_TOOL_VERSION is in $bin. A running server keeps its version until it restarts."
+fi
+ln -sfn rex "$bin/rex-open"
+for other in /usr/local/bin/rex /usr/bin/rex; do
+  if [ -e "$other" ]; then
+    echo "rex: $other is another rex. Keep one: https://www.superlogical.com/rex/docs/linux/upgrading#changing-how-rex-is-installed" >&2
+  fi
+done
+''' }
