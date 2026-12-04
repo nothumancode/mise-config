@@ -1,0 +1,5 @@
+[tool_alias]
+relate = "github:relatedb/relate"
+
+[tools]
+relate = "latest"

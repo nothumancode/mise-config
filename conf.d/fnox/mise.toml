@@ -7,4 +7,4 @@ DOPPLER_PROJECT = "default"
 DOPPLER_CONFIG = "dev"
 
 [dotfiles]
-"~/.config/fnox/config.toml" = { mode = "symlink", source = "fnox/config.toml" }
+"~/.config/fnox/config.toml" = { mode = "symlink", source = "fnox.toml" }

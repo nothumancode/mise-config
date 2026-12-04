@@ -2,4 +2,6 @@
 pi = "latest"
 
 [dotfiles]
-"~/.pi/agent/settings.json" = { source = "settings.json", mode = "symlink" }
+"~/.pi/agent/settings.json" = "settings.json"
+"~/.pi/agent/model.json" = "models.json"
+"~/.pi/agent/open-tui.json" = "open-tui.json"

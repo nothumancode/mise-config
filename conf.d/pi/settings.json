@@ -1,10 +1,21 @@
 {
-  "defaultThinkingLevel": "high",
+  "defaultThinkingLevel": "xhigh",
   "scopedModels": [
     "openai/gpt-6.2-astra",
     "openai/gpt-6.2-sol",
     "openrouter/anthropic/claude-opus-5.5",
     "openrouter/anthropic/claude-sonnet-5.5",
     "openrouter/anthropic/claude-haiku-5.5"
-  ]
+  ],
+  "packages": [
+    "npm:pi-open-tui",
+    "npm:@nothumanwork/pi-tps",
+    "npm:@nothumanwork/pi-worktree"
+  ],
+  "lastChangelogVersion": "1.8.0",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.9"
+  },
+  "defaultProvider": "openrouter",
+  "defaultModel": "~anthropic/claude-opus-latest"
 }
