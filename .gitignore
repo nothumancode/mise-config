@@ -1,3 +1,4 @@
 .pi/worktrees
 .env*
 .DS_Store
+*.local.toml

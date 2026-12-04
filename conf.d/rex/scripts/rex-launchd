@@ -1,0 +1,12 @@
+#!/bin/sh
+# What launchd runs on macOS (../mise.macos.toml): the Rex server with the
+# listener options that rex-serve saved, one word on each line. Without that
+# file, the server listens only on its Unix socket.
+file=${XDG_STATE_HOME:-$HOME/.local/state}/rex-serve/args
+set --
+if [ -r "$file" ]; then
+  while IFS= read -r word; do
+    [ -n "$word" ] && set -- "$@" "$word"
+  done <"$file"
+fi
+exec "$HOME/.local/bin/rex" server run --log-format text "$@"

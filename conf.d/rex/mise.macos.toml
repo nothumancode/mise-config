@@ -2,6 +2,8 @@
 # keeps the server running: ~/Library/LaunchAgents/dev.mise.rex.plist, from
 # login on. It uses the default socket and state directory
 # (~/Library/Application Support/rex), the ones every rex command looks for.
+# launchd runs scripts/rex-launchd, which adds the listener for remote clients
+# that rex:serve (mise.toml, scripts/rex-serve) saved for this machine.
 # Rex for Mac runs a server of its own: leave this out on a Mac that has it.
 #   logs:     rex server logs
 #   upgrade:  rex server stop   (launchd starts the new version)
@@ -9,6 +11,15 @@
 [bootstrap.services.rex]
 scope = "user"
 description = "Rex server"
-command = "~/.local/bin/rex server run --log-format text"
+command = "~/.local/bin/rex-launchd"
 restart = "always"
 requires_tools = true
+
+[dotfiles]
+"~/.local/bin/rex-launchd" = { source = "scripts/rex-launchd", mode = "symlink" }
+
+# The final hook: after the service above has started, and so that a missing
+# TS_AUTHKEY holds up nothing else.
+[bootstrap.hooks.final]
+description = "Let remote clients reach the Rex server (mise run rex:serve)"
+run = "mise run rex:serve"

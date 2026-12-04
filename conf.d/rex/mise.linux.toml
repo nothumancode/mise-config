@@ -3,17 +3,21 @@
 # lingering, so the server starts at boot and keeps running when you log out.
 # Its units handle what a plain service would not: socket activation (no
 # second, short-lived server), KillMode=mixed, OOMPolicy=continue.
+# rex:serve (mise.toml, scripts/rex-serve) runs that install, adds the
+# listener for remote clients in a drop-in, rex.service.d/10-mise-expose.conf,
+# and enables rex.service too, so the listener is up from boot on.
 #   logs:     journalctl --user -u rex
 #   upgrade:  systemctl --user restart rex.service   (ends running programs)
-#   undo:     rex server uninstall
+#   undo:     rex server uninstall, and remove the drop-in
 # Without systemd (WSL without systemd=true in /etc/wsl.conf, containers),
 # every rex command starts a server for as long as it is in use.
-[bootstrap.hooks.post-tools]
-description = "Start the Rex server at boot (rex server install)"
+# The final hook, so that a missing TS_AUTHKEY holds up nothing else.
+[bootstrap.hooks.final]
+description = "Run the Rex server and let remote clients reach it (mise run rex:serve)"
 run = '''
 if [ ! -d /run/systemd/system ]; then
-  echo "rex: systemd is not running, so the server starts on demand only" >&2
-elif ! systemctl --user --quiet is-enabled rex.socket 2>/dev/null; then
-  "$HOME/.local/bin/rex" server install
+  echo "rex: systemd is not running, so the server starts on demand only (mise run rex:serve starts one now)" >&2
+else
+  mise run rex:serve
 fi
 '''

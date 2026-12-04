@@ -3,7 +3,8 @@
 # official `install.sh --user`, not the apt/dnf repository, so one entry
 # covers Linux, WSL and macOS without sudo. Like that install, it keeps a copy
 # at ~/.local/bin/rex: clients connecting over SSH look for rex there.
-# Keeping the server running: mise.linux.toml and mise.macos.toml.
+# Keeping the server running and reachable from other machines: the rex:serve
+# task below, and mise.linux.toml and mise.macos.toml.
 
 [tool_alias]
 rex = "http:rex"
@@ -45,23 +46,26 @@ for other in /usr/local/bin/rex /usr/bin/rex; do
 done
 ''' }
 
-# Anyone who can reach port 7297 gets a shell as you, without signing in.
-[tasks."rex:http"]
-description = "Restart the Rex server with an anonymous HTTP listener on 0.0.0.0:7297"
-run = '''
-set -eu
-# The managed server (systemd socket, launchd agent) would answer first, and
-# `rex server start` does nothing while a server runs: stop it as well.
-# Back to the managed server: rex server stop, then
-# `systemctl --user start rex.socket` (Linux) or `mise bootstrap services apply` (macOS).
-if [ -d /run/systemd/system ]; then
-  systemctl --user stop rex.socket rex.service 2>/dev/null || true
-elif [ "$(uname -s)" = Darwin ]; then
-  launchctl bootout "gui/$(id -u)/dev.mise.rex" 2>/dev/null || true
-fi
-if rex server status --autostart=false >/dev/null 2>&1; then
-  rex server stop
-fi
-rex server start --extra-listen http://0.0.0.0:7297 --allow-anonymous
-rex server status --autostart=false | grep 'http://0.0.0.0:7297'
-'''
+# How remote clients reach the server. Each machine may choose its own in
+# mise.local.toml next to this file, which git ignores (a [vars] table in
+# another directory does not reach the task below):
+#   [vars]
+#   rex_expose = "http"
+# tailscale: the server joins the tailnet as a device of its own. Its first
+#   sign-in takes a one-time auth key from TS_AUTHKEY.
+# http: plain HTTP. Anyone who can reach the port gets a shell as you, without
+#   signing in, so only for a network you control.
+[vars]
+rex_expose = "tailscale"
+rex_http_listen = "http://0.0.0.0:7297"
+# The tailnet device name. Empty: rex-<this machine's host name>.
+rex_tailscale_hostname = ""
+
+# Leaves a server that already listens as asked alone. Otherwise it stops that
+# server, which ends every program in its sessions, and starts it again.
+# `mise bootstrap` runs this last (mise.linux.toml, mise.macos.toml).
+[tasks."rex:serve"]
+description = "Start the Rex server, or restart it, so that it listens on the tailnet or plain HTTP ([vars] rex_expose)"
+tools = { jq = "latest" }
+env = { REX_EXPOSE = "{{ vars.rex_expose }}", REX_HTTP_LISTEN = "{{ vars.rex_http_listen }}", REX_TAILSCALE_HOSTNAME = "{{ vars.rex_tailscale_hostname }}" }
+run = "{{ xdg_config_home }}/mise/conf.d/rex/scripts/rex-serve"
