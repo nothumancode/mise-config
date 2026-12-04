@@ -206,6 +206,7 @@ running)
   say "on the tailnet at https://$(ts .dns_name)"
   ;;
 needs_machine_approval) die "a tailnet admin must approve the device $name; then run this again" ;;
-needs_login) die "Tailscale did not accept TS_AUTHKEY: is the key used up or expired? ($hint)" ;;
-*) die "Tailscale is '$(ts)'${hint:+ ($hint)}: $(ts .error)" ;;
+# A key that Tailscale refuses turns Tailscale off, with the reason in .error.
+needs_login) die "still not signed in to Tailscale: can the server reach it? Tailscale counts a machine whose only address is link-local (169.254.x.x) as offline ($hint)" ;;
+*) die "Tailscale is '$(ts)': $(ts .error) ($hint)" ;;
 esac
