@@ -11,7 +11,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "claude-mythos-5-2",
   "hooks": {
     "SessionStart": [
       {
@@ -39,7 +39,7 @@
       "autoCompactWindow": "auto"
     },
     "claude-mythos-5-2": {
-      "effortLevel": "high",
+      "effortLevel": "xhigh",
       "autoCompactWindow": "auto"
     },
     "claude-opus-5-5": {
