@@ -7,7 +7,13 @@ usage = "latest"
 # run sequentially (not `depends`) so both don't write gh's hosts.yml at once
 [tasks.bootstrap]
 description = "Machine setup run by `mise bootstrap`"
-run = [{ task = "gh:setup" }, { task = "ghe:setup" }, { task = "bash:completions" }]
+run = [
+  { task = "gh:setup" },
+  { task = "ghe:setup" },
+  { task = "bash:completions" },
+  { task = "bash:activate" },
+  { task = "doppler:setup" },
+]
 
 [settings]
 experimental = true
