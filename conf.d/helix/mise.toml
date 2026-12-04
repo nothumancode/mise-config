@@ -8,7 +8,6 @@ typescript = "npm:typescript"
 bash-language-server = "npm:bash-language-server"
 prettier = "npm:prettier"
 nufmt = "github:nushell/nufmt"
-nixfmt = "github:NixOS/nixfmt"
 
 [tools]
 helix = "latest"
@@ -39,20 +38,9 @@ shfmt = "latest"
 nushell = "latest" # LSP: `nu --lsp`
 nufmt = "latest"
 
-# -- nix --
-# nil has no prebuilt releases: built from source with cargo (linker from
-# conf.d/cc). Its build script needs `nix` to dump the builtins list, so a
-# static nix CLI (hydra build, no daemon/store needed) is installed as well.
-"http:nix" = { version = "2.36.1", url = "https://hydra.nixos.org/build/355960730/download-by-type/file/binary-dist", bin = "nix" }
-"cargo:https://github.com/oxalica/nil" = { version = "tag:2026-07-23", crate = "nil", depends = ["rust", "http:nix", "zig", "github:rust-cross/cargo-zigbuild"] }
-nixfmt = "latest"
-
 # -- markdown --
 marksman = "latest"
 prettier = "latest"
-
-# -- rust --
-rust = { version = "stable", components = "rustfmt,clippy,rust-analyzer" }
 
 [shell_alias]
 vi = "hx"
@@ -61,3 +49,5 @@ nvim = "hx"
 
 [dotfiles]
 "~/.config/helix" = { source = "dotfiles", mode = "symlink-each" }
+# user-wide tombi config (TOML LSP): schema fix-ups for mise files
+"~/.config/tombi" = { source = "tombi", mode = "symlink-each" }

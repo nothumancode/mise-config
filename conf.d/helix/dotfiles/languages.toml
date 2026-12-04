@@ -23,7 +23,7 @@ indent = { tab-width = 4, unit = "    " }
 # ----------------------------------------------------------------------- toml
 # tombi: completion, hover docs and validation from JSON schemas (SchemaStore
 #   catalog: mise.toml, Cargo.toml, pyproject.toml, ...; or `#:schema <url>`
-#   as the first line, or a tombi.toml, see ~/.config/mise/tombi.toml).
+#   as the first line, or a tombi config, see ~/.config/tombi/config.toml).
 # taplo: formatting only. Its schema support can't fetch anything here: it
 #   only trusts its bundled CA roots, not the Zscaler TLS proxy's CA.
 [[language]]
@@ -120,17 +120,10 @@ command = "nu"
 args = ["--lsp"]
 
 # ------------------------------------------------------------------------ nix
+# No LSP / formatter for now (helix's default would start nil and nixd).
 [[language]]
 name = "nix"
-language-servers = ["nil"]
-formatter = { command = "nixfmt", args = ["-"] }
-auto-format = true
-
-[language-server.nil]
-command = "nil"
-
-[language-server.nil.config.nil]
-formatting.command = ["nixfmt", "-"]
+language-servers = []
 
 # ------------------------------------------------------------------- markdown
 [[language]]
@@ -146,14 +139,8 @@ args = ["server"]
 environment = { DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1" }
 
 # ----------------------------------------------------------------------- rust
-# rust-analyzer + rustfmt come from the rustup toolchain (mise `rust` tool).
+# No LSP for now (helix's default would start rust-analyzer, which also does
+# the formatting).
 [[language]]
 name = "rust"
-language-servers = ["rust-analyzer"]
-auto-format = true
-
-[language-server.rust-analyzer.config]
-check.command = "clippy"
-inlayHints.closingBraceHints.minLines = 10
-inlayHints.closureReturnTypeHints.enable = "with_block"
-inlayHints.lifetimeElisionHints.enable = "skip_trivial"
+language-servers = []

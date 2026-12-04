@@ -12,7 +12,7 @@ run = [{ task = "gh:setup" }, { task = "ghe:setup" }]
 [settings]
 experimental = true
 minimum_release_age = "0s"
-install_layout = "auto"
+install_layout = "identity"
 
 [settings.npm]
 shell_out = true

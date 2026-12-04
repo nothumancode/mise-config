@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "any",
+  "description": "Accepts any TOML document. Used in config.toml to keep a wrong SchemaStore match off a file.",
+  "type": "object",
+  "additionalProperties": true
+}
