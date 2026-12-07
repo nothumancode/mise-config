@@ -1,3 +1,6 @@
+#:schema ./schemas/languages.schema.json
+# ^ completion/hover/validation in tombi; regenerate with schemas/generate.py after a helix upgrade
+
 # Overrides on top of helix's built-in languages.toml (deep-merged per language).
 # Check the result with `hx --health <language>`.
 #

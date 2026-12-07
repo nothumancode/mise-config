@@ -59,5 +59,8 @@ nvim = "hx"
 "~/.config/helix/languages.toml" = { source = "languages.toml", mode = "symlink" }
 "~/.config/helix/config.toml" = { source = "config.toml", mode = "symlink" }
 "~/.config/helix/themes" = { source = "themes", mode = "symlink-each" }
+# JSON schemas for the two files above (their `#:schema` lines); tombi resolves
+# those relative to the symlink, so the schemas have to be next to it too.
+"~/.config/helix/schemas" = { source = "schemas", mode = "symlink" }
 # user-wide tombi config (TOML LSP): schema fix-ups for mise files
 "~/.config/tombi" = { source = "tombi", mode = "symlink-each" }

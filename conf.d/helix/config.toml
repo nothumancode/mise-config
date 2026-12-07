@@ -1,3 +1,6 @@
+#:schema ./schemas/config.schema.json
+# ^ completion/hover/validation in tombi; regenerate with schemas/generate.py after a helix upgrade
+
 # Dark only. `vercel-transparent` keeps the terminal's (translucent) background.
 theme = "vercel"
 
