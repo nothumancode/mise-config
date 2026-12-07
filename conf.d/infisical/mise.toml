@@ -1,0 +1,10 @@
+[tools]
+infisical = "latest"
+
+[secrets.fnox]
+
+[tasks.proxy]
+run = '''
+infisical agent-vault proxy --domain https://app.infisical.com
+'''
+secrets = ["INFISICAL_AGENT_VAULT_PROXY_TOKEN"]

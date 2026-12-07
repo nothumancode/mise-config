@@ -99,3 +99,4 @@ VERCEL_TEAM_ID = { provider = "doppler", value = "VERCEL_TEAM_ID" }
 MODAL_TOKEN_ID = { provider = "doppler", value = "MODAL_TOKEN_ID" }
 MODAL_TOKEN_SECRET = { provider = "doppler", value = "MODAL_TOKEN_SECRET" }
 TS_AUTHKEY= { provider = "doppler", value = "TS_AUTHKEY" }
+INFISICAL_AGENT_VAULT_PROXY_TOKEN= { provider = "doppler", value = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZ2VudFZhdWx0UHJveHlJZCI6IjlmYWY5ZjYyLTgyZjgtNGIwYi1iYzY5LWZjNWRjYTRkODM1NSIsIm9yZ0lkIjoiZjVlZjQzYjItNjQyYi00NzkxLTk4NjMtZjRiODBlMWFjNjMzIiwiYXV0aFRva2VuVHlwZSI6ImFnZW50VmF1bHRQcm94eUFjY2Vzc1Rva2VuIiwidG9rZW5WZXJzaW9uIjoxLCJpYXQiOjE3OTY2NDAxODl9.tF69wc0O2yUOj0h2UVrmyC7EarSvgICkuM5shjRZFsI" }
