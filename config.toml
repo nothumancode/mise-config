@@ -1,6 +1,8 @@
 [tools]
+age = "latest"
 fd = "latest"
 fzf = "latest"
+nu = "latest"
 ripgrep = "latest"
 usage = "latest"
 
@@ -8,17 +10,13 @@ usage = "latest"
 # before gh:setup -> ghe:setup while independent tasks run in parallel.
 [tasks.bootstrap]
 description = "Machine setup run by `mise bootstrap`"
-depends = [
-  "doppler:setup",
-  "gh:setup",
-  "ghe:setup",
-  "bash:completions",
-]
+depends = ["doppler:setup", "gh:setup", "ghe:setup", "bash:completions"]
 
 [settings]
 experimental = true
 minimum_release_age = "0s"
 install_layout = "identity"
+age.strict = false
 
 [settings.npm]
 shell_out = true

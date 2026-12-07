@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS": "100000"
+    "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+    "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY":
+    "1",
+    "ANTHROPIC_API_KEY": "",
+    "ANTHROPIC_DEFAULT_FABLE_MODEL": "~anthropic/claude-fable-latest[1m]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "~anthropic/claude-opus-latest[1m]",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "~anthropic/claude-sonnet-latest[1m]",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "~anthropic/claude-haiku-latest",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "~anthropic/claude-opus-latest[1m]"
+  },
+  "attribution": false,
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "model": "~anthropic/claude-opus-latest[1m]",
+  "enableWorkflows": true,
+  "bashEditDiffEnabled": true,
+  "outputStyle": "Concise",
+  "spinnerTipsEnabled": false,
+  "promptCacheTtl": "1h",
+  "subagentPromptCacheTtl": "1h",
+  "effortLevel": "high",
+  "autoCompactWindow": 400000,
+  "awaySummaryEnabled": true,
+  "tui": "fullscreen",
+  "channelsEnabled": true,
+  "autoMemoryEnabled": true,
+  "showThinkingSummaries": true,
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark",
+  "autoCompactEnabled": true,
+  "idleCompaction": true,
+  "autoScrollEnabled": true,
+  "showTurnDuration": true,
+  "terminalProgressBarEnabled": true,
+  "advisor": "fable",
+  "copyOnSelect": true
+}

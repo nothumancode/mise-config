@@ -1,9 +1,14 @@
 [tools]
 claude = "latest"
 
+[wrappers."clapi"]
+command = "doppler"
+args = ["run", "-p", "claude", "-c", "api", "--", "claude"]
+
 [env]
 IS_SANDBOX = "1"
 
 [dotfiles]
 "~/.claude.json/onboarding" = { source = ".claude.json", merge = "missing" }
 "~/.claude/settings.json" = { source = "settings.json", mode = "symlink" }
+"~/.claude/settings.openrouter.json" = { source = "settings.openrouter.json", mode = "symlink" }

@@ -2,3 +2,4 @@
 .env*
 .DS_Store
 *.local.toml
+age.txt
