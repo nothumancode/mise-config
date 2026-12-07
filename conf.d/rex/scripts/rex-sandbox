@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Starts the Rex server in a Vercel sandbox from the first interactive shell of
+# each session (a line in ~/.bashrc, see ../mise.linux.toml), in the
+# background: `mise run rex:serve`, output in ~/.local/state/rex-sandbox.log.
+# Does nothing outside a Vercel sandbox.
+#
+# Not from `mise bootstrap`: a sandbox has no systemd, its processes end with
+# the session, and in a sandbox bootstrap builds the base snapshot (see
+# conf.d/sandboxes), which holds files only. Signing in to Tailscale there
+# would also give every sandbox started from it the same tailnet device.
+#
+# The sandbox's only address is link-local (169.254.x.x), and Tailscale counts
+# that as offline: the server would wait at needs_login. A /32 address on the
+# same interface fixes it; outgoing traffic keeps its source address.
+set -euo pipefail
+
+[ -e /run/vercel/share/sandbox-init ] || exit 0
+
+if [ "${1:-}" != --fg ]; then
+  setsid "$0" --fg </dev/null >/dev/null 2>&1 &
+  exit 0
+fi
+
+log=${XDG_STATE_HOME:-$HOME/.local/state}/rex-sandbox.log
+mkdir -p "${log%/*}"
+exec 9>"$log.lock"
+flock -n 9 || exit 0 # another shell is starting it
+exec >>"$log" 2>&1
+echo "--- $(date -u +%FT%TZ)"
+
+if ! ip -4 -o addr show scope global | grep -v ' inet 169\.254\.' | grep -q ' inet '; then
+  dev=$(ip -4 route show default | awk '{ print $5; exit }')
+  sudo -n ip addr add 10.254.254.1/32 dev "${dev:-eth0}"
+fi
+
+cd "$HOME"
+# 9>&-: the server that this starts must not hold the lock for its lifetime
+"$HOME/.local/bin/mise" run rex:serve 9>&-

@@ -1,39 +1,36 @@
 #!/usr/bin/env bash
-# Vercel Sandbox CLI wrapper ([wrappers.sandbox] in ../mise.toml): passes the
-# Doppler token (`doppler configure get token`, a service token for
-# default/dev) as DOPPLER_TOKEN to every sandbox command that takes --env.
+# Vercel Sandbox CLI wrapper ([wrappers.sandbox] in ../mise.toml): new
+# sandboxes start from the base snapshot, in which `mise bootstrap` of this
+# repo already ran (`mise run sandbox:base` builds it). Tools, dotfiles, gh
+# logins and the Doppler token (in ~/.doppler, saved by doppler:setup) are
+# there from the first prompt, so nothing is passed in as an env var.
 #
-# create / sh / run save it in the new sandbox's default env, so every later
-# command in that sandbox sees it too. exec / ssh / users exec pass it as well,
-# for sandboxes created without it. fork copies the source's env as is, unless
-# --env is given: that replaces all of it, so the token is added then.
-# `DOPPLER_TOKEN=… sandbox …` passes another token.
+# create / sh / run get `--snapshot <id>` unless they name a --snapshot or an
+# --image. The ID is in ../base-snapshot. SANDBOX_BASE_SNAPSHOT=snap_… starts
+# from another snapshot, SANDBOX_BASE_SNAPSHOT= (empty) from the plain image.
 set -euo pipefail
 
-# where --env goes: right after the (sub)command
 case "${1-}" in
-  create | sh | run | exec | ssh | connect) n=1 ;;
-  users) [[ ${2-} == exec ]] && n=2 || n=0 ;;
-  fork)
-    n=0
-    for arg in "${@:2}"; do
-      case "$arg" in
-        --) break ;;
-        --env | --env=* | -e | -e=*) n=1 && break ;;
-      esac
-    done
-    ;;
-  *) n=0 ;;
+  create | sh | run) ;;
+  *) exec sandbox "$@" ;;
 esac
-((n)) || exec sandbox "$@"
 
-DOPPLER_TOKEN=${DOPPLER_TOKEN:-$(doppler configure get token --plain)}
-if [[ -z $DOPPLER_TOKEN ]]; then
-  echo "sandbox-wrapper: warning: no Doppler token set (see \`doppler configure\`), not passing DOPPLER_TOKEN" >&2
-  exec sandbox "$@"
+for arg in "${@:2}"; do
+  case "$arg" in
+    --) break ;;
+    --snapshot | --snapshot=* | -s | -s=* | --image | --image=*) exec sandbox "$@" ;;
+  esac
+done
+
+if [[ -v SANDBOX_BASE_SNAPSHOT ]]; then
+  snapshot=$SANDBOX_BASE_SNAPSHOT
+else
+  file=$(dirname "$(realpath "${BASH_SOURCE[0]}")")/../base-snapshot
+  snapshot=$(cat "$file" 2>/dev/null || true)
+  if [[ -z $snapshot ]]; then
+    echo "sandbox-wrapper: no base snapshot yet (mise run sandbox:base), starting from the plain image" >&2
+  fi
 fi
-export DOPPLER_TOKEN
+[[ -n $snapshot ]] || exec sandbox "$@"
 
-# `--env NAME` reads the value from the environment, which keeps it out of
-# the process list. A later `--env DOPPLER_TOKEN=…` on the command line wins.
-exec sandbox "${@:1:n}" --env DOPPLER_TOKEN "${@:n+1}"
+exec sandbox "$1" --snapshot "$snapshot" "${@:2}"

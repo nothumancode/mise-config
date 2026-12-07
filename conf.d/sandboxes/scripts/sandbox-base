@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Builds the base snapshot that sandbox-wrapper starts new sandboxes from
+# (mise run sandbox:base). A fresh sandbox does what was done by hand in each
+# one before: install mise, then `mise bootstrap --adopt` this repo. It is then
+# snapshotted, with no expiry, and removed. The snapshot ID goes to
+# ../base-snapshot: commit it and other machines start from it too.
+#
+# DOPPLER_TOKEN (default: the local `doppler configure get token`) is passed to
+# the bootstrap command only. doppler:setup saves it in the sandbox's
+# ~/.doppler, which is how it gets into the snapshot; no sandbox carries it
+# as an env var. gh:setup and ghe:setup leave their tokens in ~/.config/gh.
+#
+# The repo is cloned from GitHub, so only pushed changes are in the snapshot.
+# Run it again after pushing changes to this repo, or for newer tools. The
+# previous snapshot is kept, since sandboxes started from it may still use it.
+set -euo pipefail
+
+repo=https://github.com/nothumancode/mise-config
+id_file=$(dirname "$(realpath "${BASH_SOURCE[0]}")")/../base-snapshot
+name=mise-base-$(date -u +%Y%m%d-%H%M%S)
+
+DOPPLER_TOKEN=${DOPPLER_TOKEN:-$(doppler configure get token --plain)}
+if [[ -z $DOPPLER_TOKEN ]]; then
+  echo "sandbox-base: no Doppler token (see \`doppler configure\`)" >&2
+  exit 1
+fi
+export DOPPLER_TOKEN
+
+# from the plain image, not from the current base snapshot
+export SANDBOX_BASE_SNAPSHOT=
+
+sandbox create --name "$name" --timeout 45m --vcpus 4 --non-persistent --silent
+# non-persistent: removing it leaves no snapshot behind but the one taken below
+trap 'sandbox rm "$name" >/dev/null || echo "sandbox-base: remove $name by hand: sandbox rm $name" >&2' EXIT
+
+# `--env DOPPLER_TOKEN` takes the value from this environment, which keeps it
+# off the command line. ~/.bashrc stops early in a non-interactive shell, so
+# mise is called by its path.
+sandbox exec "$name" --env DOPPLER_TOKEN -- bash -c '
+  set -euo pipefail
+  curl -fsSL https://mise.run/bash | sh
+  "$HOME/.local/bin/mise" bootstrap --adopt "$1" --yes --force-dotfiles
+  if [[ ! -s ${DOPPLER_CONFIG_DIR:-$HOME/.doppler}/.doppler.yaml ]]; then
+    echo "sandbox-base: doppler:setup did not save the token" >&2
+    exit 1
+  fi
+  rm -f "$HOME/.bash_history"
+' bash "$repo"
+
+# The ID is only in the "Snapshot … created." line, which goes to stderr.
+out=$(sandbox snapshot "$name" --stop --expiration 0 2>&1) || { echo "$out" >&2; exit 1; }
+snapshot=$(grep -o 'snap_[A-Za-z0-9]*' <<<"$out" | tail -n1 || true)
+if [[ -z $snapshot ]]; then
+  echo "$out" >&2
+  echo "sandbox-base: no snapshot ID in the output of \`sandbox snapshot\`" >&2
+  exit 1
+fi
+
+previous=$(cat "$id_file" 2>/dev/null || true)
+echo "$snapshot" >"$id_file"
+echo "base snapshot: $snapshot (in $id_file)"
+if [[ -n $previous && $previous != "$snapshot" ]]; then
+  echo "previous one kept: $previous (sandbox snapshots rm $previous)"
+fi

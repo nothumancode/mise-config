@@ -15,9 +15,16 @@
 [bootstrap.hooks.final]
 description = "Run the Rex server and let remote clients reach it (mise run rex:serve)"
 run = '''
-if [ ! -d /run/systemd/system ]; then
+if [ -e /run/vercel/share/sandbox-init ]; then
+  echo "rex: in a Vercel sandbox the server starts with the first shell of each session (scripts/rex-sandbox)" >&2
+elif [ ! -d /run/systemd/system ]; then
   echo "rex: systemd is not running, so the server starts on demand only (mise run rex:serve starts one now)" >&2
 else
   mise run rex:serve
 fi
 '''
+
+# Vercel sandboxes: no systemd, so the first shell of each session starts the
+# server (scripts/rex-sandbox; elsewhere the line does nothing).
+[dotfiles]
+"~/.bashrc/rex-sandbox" = { line = '[ ! -e /run/vercel/share/sandbox-init ] || ~/.config/mise/conf.d/rex/scripts/rex-sandbox' }

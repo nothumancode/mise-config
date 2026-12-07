@@ -7,9 +7,13 @@ sandbox = "latest"
 modal = "latest"
 jq = "latest"      # lf-sandbox
 
-# passes DOPPLER_TOKEN into sandboxes, see the script
+# starts new sandboxes from the base snapshot, see the script
 [wrappers.sandbox]
 command = "sandbox-wrapper"
+
+[tasks."sandbox:base"]
+description = "Build the snapshot new sandboxes start from: a fresh Vercel sandbox with this repo bootstrapped"
+run = "{{ (mise_config_dir ~ '/conf.d/sandboxes/scripts/sandbox-base') | quote }}"
 
 [dotfiles]
 "~/.local/bin/sandbox-wrapper" = { source = "scripts/sandbox-wrapper", mode = "symlink" }
