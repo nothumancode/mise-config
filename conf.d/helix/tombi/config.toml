@@ -50,6 +50,7 @@ include = ["**/mise/conf.d/*/**", "**/.mise/conf.d/*/**"]
 exclude = [
   "**/fnox.toml",
   "**/fnox.*.toml",
+  "**/fnox/config.toml",
   "**/tombi/config.toml",
   "**/tombi.toml",
   "**/.tombi.toml",

@@ -16,7 +16,17 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.9"
   },
-  "defaultProvider": "openrouter",
-  "defaultModel": "~anthropic/claude-opus-latest",
-  "deviceId": "06d4bd49-6ddb-479a-94cb-6a4d92cf639c"
+  "defaultProvider": "openai",
+  "defaultModel": "gpt-6.2-astra",
+  "deviceId": "06d4bd49-6ddb-479a-94cb-6a4d92cf639c",
+  "defaultProjectTrust": "always",
+  "enabledModels": [
+    "openrouter/anthropic/claude-fable-5.2",
+    "openrouter/anthropic/claude-haiku-5.5",
+    "openrouter/anthropic/claude-opus-5.5",
+    "openrouter/anthropic/claude-sonnet-5.5",
+    "openai/gpt-6.2-astra",
+    "openai/gpt-6.2-sol",
+    "radius/gemini-4-neon"
+  ]
 }

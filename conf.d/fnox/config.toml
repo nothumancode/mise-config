@@ -1,7 +1,18 @@
+#:schema https://fnox.jdx.dev/schema.json
+# Global fnox config, linked to ~/.config/fnox/config.toml. Not named fnox.toml:
+# fnox would also load that as a project config here and reject [files].
+
+default_provider = "doppler"
+
 [providers.doppler]
 type = "doppler"
 project = "default"
 config = "dev"
+
+# Encrypts [files]; decrypts with ~/.config/fnox/age.txt.
+[providers.age]
+type = "age"
+recipients = ["age1fx6p7s6mlv86djgql450g26ke989yev5tagxp7uyzu6fussaq4jsnga9x3"]
 
 [profiles.lf.secrets]
 GH_TOKEN = { value = "GITHUB_ENTERPRISE_TOKEN", env = false }
@@ -11,6 +22,7 @@ ATLASSIAN_API_USERNAME = { value = "ATLASSIAN_API_USERNAME", env = false }
 ATLASSIAN_BASE_URL = { value = "ATLASSIAN_BASE_URL", env = false }
 LF_OAUTH_CLIENT_ID= { provider = "doppler", value = "LF_OAUTH_CLIENT_ID", env = false }
 LF_OAUTH_CLIENT_SECRET= { provider = "doppler", value = "LF_OAUTH_CLIENT_SECRET", env = false }
+GHE_NPM_TOKEN = { value = "GHE_NPM_TOKEN", env = false }
 
 [profiles.dev.secrets]
 GH_TOKEN = { value = "GITHUB_TOKEN", env = false }
@@ -75,21 +87,6 @@ paths = [
 placeholder = "fnox-proxy-placeholder-radius"
 
 [[proxy.rules]]
-secret = "ANTHROPIC_API_KEY"
-domain = "api.anthropic.com"
-header = "x-api-key"
-methods = [
-    "GET",
-    "POST",
-    "DELETE",
-]
-paths = [
-    "/v1/**",
-    "/api/**",
-]
-placeholder = "fnox-proxy-placeholder-anthropic-api-key"
-
-[[proxy.rules]]
 secret = "OPENROUTER_API_KEY"
 domain = "openrouter.ai"
 header = "authorization"
@@ -100,3 +97,9 @@ methods = [
 ]
 paths = ["/api/**"]
 placeholder = "fnox-proxy-placeholder-openrouter"
+
+# Deploy (mode 0600): fnox files write ~/.npmrc
+# After rotating GHE_NPM_TOKEN in Doppler, re-encrypt, then deploy:
+#   fnox set --file ~/.npmrc --from-file <(printf '@engineering:registry=https://npm.leadforensics.ghe.com/engineering\n//npm.leadforensics.ghe.com/:_authToken=%s\n' "$(fnox -P lf get GHE_NPM_TOKEN)")
+[files]
+"~/.npmrc" = { description = "npm auth for GitHub Packages on leadforensics.ghe.com (token: Doppler GHE_NPM_TOKEN)", provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBsNENQN1FvZlNBempXSjM0RkNOSzk5Z1owUUE5ZHppaGxKRS9oK2RkTTBBClU1enZNVzRvRWNaS1ZNbkdIRnk2RDQwbUQ0ckI1ZEY4N0k4MzZhcmVDT00KLT4gZDJ4KS1ncmVhc2UgYTtvJSlJIEk2KnxZRi8gfl9EQXtNIFJxRE9ULVZBCk95alpFSjR4clJoUlMwRVlva2tjVTNFUXVSQmxuRG9nbEFNZSt2TTNSM0NQRnpKZTZ2M01ZZVBDeWtRb2t3eWMKVkdwYnJ1VkZDSU9XdXEzSUtqSml0aGpPektqdnR6UW5uaXMKLS0tIFgrUXh4bDlRS0xjQ0V3UCtGSTlTNlM1Y3A0bXN0Z3o3N3U0MGlaRGJGZG8KCkTaTdxJI9oykHUqe6FhMbpIBLxvhnoYCyaB9Gc794mBKnDLhE2V7WXeoOw/Carsj1FyUhAn400PKoYu2ANcatNDJBeB0JjbhqFIu8QTk+DALrANaW57CqWC1CFmkVFvuG7DaaTzZIytQq7lfmhsXm6uO9wyvNa2PCeV6iXXtTkZcUU7I0uaMKnsM6nRLUO8lTUP16fXSKbPdGKKNMrwczIdUGy+fPe/95tVm03rQfsQQa5+bw==" }

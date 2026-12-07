@@ -1,0 +1,4 @@
+#!/usr/bin/env -S mise exec gh -- bash
+#MISE description="Installs personals skills in 'pi' coding agent skills global directory"
+
+gh skill install nothumancode/agents --scope user --all --agent pi
