@@ -14,31 +14,34 @@ config = "dev"
 type = "age"
 recipients = ["age1fx6p7s6mlv86djgql450g26ke989yev5tagxp7uyzu6fussaq4jsnga9x3"]
 
+[mcp]
+tools = ["exec", "get_secret", "request_secret"]
+
 [profiles.lf.secrets]
 GH_TOKEN = { value = "GITHUB_ENTERPRISE_TOKEN", env = false }
 GH_HOST = { value = "GITHUB_ENTERPRISE_HOST", env = false }
 ATLASSIAN_API_TOKEN = { value = "ATLASSIAN_API_TOKEN", env = false }
 ATLASSIAN_API_USERNAME = { value = "ATLASSIAN_API_USERNAME", env = false }
 ATLASSIAN_BASE_URL = { value = "ATLASSIAN_BASE_URL", env = false }
-LF_OAUTH_CLIENT_ID= { provider = "doppler", value = "LF_OAUTH_CLIENT_ID", env = false }
-LF_OAUTH_CLIENT_SECRET= { provider = "doppler", value = "LF_OAUTH_CLIENT_SECRET", env = false }
+LF_OAUTH_CLIENT_ID = { provider = "doppler", value = "LF_OAUTH_CLIENT_ID", env = false }
+LF_OAUTH_CLIENT_SECRET = { provider = "doppler", value = "LF_OAUTH_CLIENT_SECRET", env = false }
 GHE_NPM_TOKEN = { value = "GHE_NPM_TOKEN", env = false }
 
 [profiles.dev.secrets]
 GH_TOKEN = { value = "GITHUB_TOKEN", env = false }
-VERCEL_TOKEN= { provider = "doppler", value = "VERCEL_TOKEN" }
-VERCEL_TEAM_ID= { provider = "doppler", value = "VERCEL_TEAM_ID" }
-MODAL_TOKEN_ID= { provider = "doppler", value = "MODAL_TOKEN_ID" }
-MODAL_TOKEN_SECRET= { provider = "doppler", value = "MODAL_TOKEN_SECRET" }
+VERCEL_TOKEN = { provider = "doppler", value = "VERCEL_TOKEN" }
+VERCEL_TEAM_ID = { provider = "doppler", value = "VERCEL_TEAM_ID" }
+MODAL_TOKEN_ID = { provider = "doppler", value = "MODAL_TOKEN_ID" }
+MODAL_TOKEN_SECRET = { provider = "doppler", value = "MODAL_TOKEN_SECRET" }
 
 [profiles.claude-api.secrets]
 ANTHROPIC_API_KEY = { value = "ANTHROPIC_API_KEY", env = false }
 
 [secrets]
-RADIUS_API_KEY= { value = "RADIUS_API_KEY", env = true }
-OPENROUTER_API_KEY= { value = "OPENROUTER_API_KEY", env = true }
-CLAUDE_CODE_OAUTH_TOKEN= { value = "CLAUDE_CODE_OAUTH_TOKEN", env = false }
-TS_AUTHKEY= { value = "TS_AUTHKEY", env = false }
+RADIUS_API_KEY = { value = "RADIUS_API_KEY", env = true }
+OPENROUTER_API_KEY = { value = "OPENROUTER_API_KEY", env = true }
+CLAUDE_CODE_OAUTH_TOKEN = { value = "CLAUDE_CODE_OAUTH_TOKEN", env = false }
+TS_AUTHKEY = { value = "TS_AUTHKEY", env = false }
 
 [daemon]
 enabled = true
@@ -48,24 +51,24 @@ idle_timeout = "8h"
 egress = "strict"
 audit = true
 allow_domains = [
-    "pi.dev",
-    "auth.openai.com",
-    "api.openai.com",
-    "chatgpt.com",
-    "registry.npmjs.org",
-    "github.com",
-    "api.github.com",
-    "codeload.github.com",
-    "*.githubusercontent.com",
-    "leadforensics.ghe.com",
-    "*.leadforensics.ghe.com",
-    "mise.jdx.dev",
-    "mise-versions.jdx.dev",
-    "nodejs.org",
-    "pypi.org",
-    "files.pythonhosted.org",
-    "index.crates.io",
-    "static.crates.io",
+  "pi.dev",
+  "auth.openai.com",
+  "api.openai.com",
+  "chatgpt.com",
+  "registry.npmjs.org",
+  "github.com",
+  "api.github.com",
+  "codeload.github.com",
+  "*.githubusercontent.com",
+  "leadforensics.ghe.com",
+  "*.leadforensics.ghe.com",
+  "mise.jdx.dev",
+  "mise-versions.jdx.dev",
+  "nodejs.org",
+  "pypi.org",
+  "files.pythonhosted.org",
+  "index.crates.io",
+  "static.crates.io",
 ]
 allow_private = []
 sandbox = false
@@ -74,27 +77,15 @@ sandbox = false
 secret = "RADIUS_API_KEY"
 domain = "radius.pi.dev"
 header = "authorization"
-methods = [
-    "GET",
-    "POST",
-    "DELETE",
-]
-paths = [
-    "/v1/**",
-    "/mcp",
-    "/mcp/**",
-]
+methods = ["GET", "POST", "DELETE"]
+paths = ["/v1/**", "/mcp", "/mcp/**"]
 placeholder = "fnox-proxy-placeholder-radius"
 
 [[proxy.rules]]
 secret = "OPENROUTER_API_KEY"
 domain = "openrouter.ai"
 header = "authorization"
-methods = [
-    "GET",
-    "POST",
-    "DELETE",
-]
+methods = ["GET", "POST", "DELETE"]
 paths = ["/api/**"]
 placeholder = "fnox-proxy-placeholder-openrouter"
 
