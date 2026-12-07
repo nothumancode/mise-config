@@ -119,6 +119,27 @@ auto-format = true
 command = "nu"
 args = ["--lsp"]
 
+# ----------------------------------------------------------------------- json
+# biome: lint diagnostics (syntax errors, duplicate keys, ...), no config needed.
+#   Not its formatter: without a biome.json it indents JSON with tabs.
+# prettier: formatting, 2 spaces by default, honours .prettierrc/.editorconfig;
+#   picks json / jsonc / json-stringify (package.json) from the file name.
+[[language]]
+name = "json"
+language-servers = [{ name = "biome", except-features = ["format"] }]
+formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+auto-format = true
+
+[[language]]
+name = "jsonc"
+language-servers = [{ name = "biome", except-features = ["format"] }]
+formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+auto-format = true
+
+[language-server.biome]
+command = "biome"
+args = ["lsp-proxy"]
+
 # ------------------------------------------------------------------------ nix
 # No LSP / formatter for now (helix's default would start nil and nixd).
 [[language]]

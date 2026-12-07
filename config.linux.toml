@@ -4,3 +4,4 @@
 "apt:coreutils" = "latest"
 "apt:gawk" = "latest"
 "apt:sed" = "latest"
+"apt:chromium" = "latest"

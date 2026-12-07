@@ -12,3 +12,5 @@ mise.local.lock
 mise.*.local.lock
 .envrc.local
 .direnv/
+
+**/.claude/settings.local.json

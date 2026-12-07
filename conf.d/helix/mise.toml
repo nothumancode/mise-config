@@ -40,7 +40,10 @@ nufmt = "latest"
 
 # -- markdown --
 marksman = "latest"
-prettier = "latest"
+prettier = "latest" # also formats json
+
+# -- json --
+biome = "latest" # LSP for lint diagnostics only (`biome lsp-proxy`)
 
 # for git commit messages, lazygit, herdr's scrollback editor (prefix e), ...
 [env]
