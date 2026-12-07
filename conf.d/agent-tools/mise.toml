@@ -1,5 +1,7 @@
 [tool_alias]
 relate = "github:relatedb/relate"
+lightpanda = "github:lightpanda-io/browser"
 
 [tools]
 relate = "latest"
+lightpanda = { version = "latest", lazy = true, lazy_bins = ["lightpanda"] }
