@@ -5,3 +5,6 @@
 "apt:gawk" = "latest"
 "apt:sed" = "latest"
 "apt:chromium" = "latest"
+
+[dotfiles]
+"~/.bashrc/fnox" = { line = 'eval "$(fnox activate bash)"' }

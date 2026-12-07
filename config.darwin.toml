@@ -1,0 +1,2 @@
+[dotfiles]
+"~/.zshrc/fnox" = { line = 'eval "$(fnox activate zsh)"' }

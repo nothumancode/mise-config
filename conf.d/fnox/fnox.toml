@@ -3,100 +3,95 @@ type = "doppler"
 project = "default"
 config = "dev"
 
+[providers.age]
+type = "age"
+recipients = [
+  "age1fx6p7s6mlv86djgql450g26ke989yev5tagxp7uyzu6fussaq4jsnga9x3"
+]
+
+[secrets]
+RADIUS_API_KEY= { value = "RADIUS_API_KEY", env = true }
+OPENROUTER_API_KEY= { value = "OPENROUTER_API_KEY", env = true }
+GITHUB_TOKEN= { value = "GITHUB_TOKEN", env = false }
+GITHUB_ENTERPRISE_TOKEN= { value = "GITHUB_ENTERPRISE_TOKEN", env = false }
+CLAUDE_CODE_OAUTH_TOKEN= { value = "CLAUDE_CODE_OAUTH_TOKEN", env = false }
+ANTHROPIC_API_KEY= { value = "ANTHROPIC_API_KEY", env = false }
+VERCEL_TOKEN= { provider = "doppler", value = "VERCEL_TOKEN" }
+VERCEL_TEAM_ID= { provider = "doppler", value = "VERCEL_TEAM_ID" }
+MODAL_TOKEN_ID= { provider = "doppler", value = "MODAL_TOKEN_ID" }
+MODAL_TOKEN_SECRET= { provider = "doppler", value = "MODAL_TOKEN_SECRET" }
+TS_AUTHKEY= { provider = "doppler", value = "TS_AUTHKEY" }
+INFISICAL_AGENT_VAULT_PROXY_TOKEN= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBUamlaSXF0Z2RoQnFDemJDU3BJcVVQSWpxTjVrY01DODVmNURLMDM2SGlBClEzRnhQaENZaHU4UXJFRzFxL1V2S1ZieklDM04wMG9uMXFkMml0RjNUbzQKLT4gdCEtZ3JlYXNlIGoiWS4KTHdpT1B6SEYzKzJDNC9pdVFhbDkKLS0tIHI5MmpsK1RZMmlnTEM0VGsraDVwdWtkTmphMHBrZmo3L0t6VmlCdGN2eTQKfjFuJoDAkCvEkTbFJ/SJ0VCGF7lhg05qYa5DhGXafStrNR4RGoC4X9nCbSZ2AE/5jWhH9arSNcw1AHSsPAUskN8+VhJtOqX2nm58RfFY8KhvCHseHV77NWST0c9KOsHfR6OvAP9/F0nI5grlfbtP9S6JX8vBpTxh3WKtfgeRfBoQgi7cq1KpT0/FaY4TOLsELK0tvpgv4zt/mTW4WJTpXguOefPRM5pvYTVYPGpvmbaI/muDBqbgp/O9ROWFir2GsR3gsnp09UGv73Is+wLEDOXRcq7V0sx5lED4/QFi8JitZF8yMN8hh9zXbNwyrYdKjS5yXJQCwh8/vCV3W3H1KZq+OZnhSDf2W+SlGRo3D58vZdM84MRmvruwOCbeEX5NhPxU8bTZbvy0LELg/L5SF6M6gAqMB5xCtbeZwz7ze1uKm8H1SDDobd5ED0lMeF089kvfpQGC/SUdGTLUFwWgIHCoXT+zUTBIqw==" }
+
 [daemon]
 enabled = true
 idle_timeout = "8h"
 
-# pi runs behind this proxy (`fnox proxy run -- pi`, ../pi/mise.toml), and so
-# does everything it starts: `pi install` (npm), git, mise, uv, ... Requests to
-# a domain no rule below covers are refused (egress = "strict", the default),
-# which made `pi install npm:...` fail with
-#   npm error 403 403 Forbidden - GET https://registry.npmjs.org/...
-# The domains here are tunneled as they are, without credentials or inspection:
-# pi's own catalog/update endpoints, OAuth-authenticated providers (OpenAI via
-# ChatGPT sign-in), package registries, and code hosting. Everything else stays
-# blocked.
-# Missing one? Add it, then restart pi: the proxy reads this file when it starts.
-# `fnox proxy rules` shows the result.
-# This is a guardrail, not a sandbox: a program that ignores HTTPS_PROXY still
-# connects directly, unless `sandbox = true` (needs bwrap).
 [proxy]
+egress = "strict"
+audit = true
 allow_domains = [
-  # pi: remote model catalogs (/api/models/providers/*) and update checks
-  "pi.dev",
-  # OpenAI via ChatGPT OAuth (login/refresh + Responses API + Codex backend)
-  "auth.openai.com",
-  "api.openai.com",
-  "chatgpt.com",
-  # npm, pnpm, bun
-  "registry.npmjs.org",
-  # git, gh, GitHub release downloads (mise, aqua)
-  "github.com",
-  "api.github.com",
-  "codeload.github.com",
-  "*.githubusercontent.com",
-  "leadforensics.ghe.com",
-  "*.leadforensics.ghe.com",
-  # mise
-  "mise.jdx.dev",
-  "mise-versions.jdx.dev",
-  "nodejs.org",
-  # python: uv, pip
-  "pypi.org",
-  "files.pythonhosted.org",
-  # rust: cargo
-  "index.crates.io",
-  "static.crates.io",
+    "pi.dev",
+    "auth.openai.com",
+    "api.openai.com",
+    "chatgpt.com",
+    "registry.npmjs.org",
+    "github.com",
+    "api.github.com",
+    "codeload.github.com",
+    "*.githubusercontent.com",
+    "leadforensics.ghe.com",
+    "*.leadforensics.ghe.com",
+    "mise.jdx.dev",
+    "mise-versions.jdx.dev",
+    "nodejs.org",
+    "pypi.org",
+    "files.pythonhosted.org",
+    "index.crates.io",
+    "static.crates.io",
 ]
+allow_private = []
+sandbox = false
 
-
-# In `paths`, `*` matches one path segment and `**` any number: "/v1/*" lets
-# /v1/models through but not /v1/messages/count_tokens.
-#
-# pi's Radius provider (/v1/…) and its MCP server (/mcp) both send this key, as
-# `Authorization: Bearer`, to the gateway at radius.pi.dev. MCP also uses
-# DELETE to end its session. The proxy swaps the placeholder inside the header,
-# so store the bare key: a stored "Bearer …" arrives as "Bearer Bearer …" (401).
 [[proxy.rules]]
 secret = "RADIUS_API_KEY"
 domain = "radius.pi.dev"
-paths = ["/v1/**", "/mcp", "/mcp/**"]
-methods = ["GET", "POST", "DELETE"]
 header = "authorization"
+methods = [
+    "GET",
+    "POST",
+    "DELETE",
+]
+paths = [
+    "/v1/**",
+    "/mcp",
+    "/mcp/**",
+]
 placeholder = "fnox-proxy-placeholder-radius"
 
-# Claude Code and pi send an Anthropic API key as `x-api-key` to
-# api.anthropic.com. The API is under /v1 (messages, count_tokens, models,
-# files, batches); Claude Code also calls its own endpoints under /api
-# (bootstrap, settings, policy limits, feature flags, event logging) with the
-# same key. The fixed placeholder keeps Claude Code's "use this API key?"
-# approval, which it remembers by the key's last 20 characters.
 [[proxy.rules]]
 secret = "ANTHROPIC_API_KEY"
 domain = "api.anthropic.com"
-paths = ["/v1/**", "/api/**"]
-methods = ["GET", "POST", "DELETE"]
 header = "x-api-key"
+methods = [
+    "GET",
+    "POST",
+    "DELETE",
+]
+paths = [
+    "/v1/**",
+    "/api/**",
+]
 placeholder = "fnox-proxy-placeholder-anthropic-api-key"
 
 [[proxy.rules]]
 secret = "OPENROUTER_API_KEY"
 domain = "openrouter.ai"
-paths = ["/api/**"]
-methods = ["GET", "POST", "DELETE"]
 header = "authorization"
+methods = [
+    "GET",
+    "POST",
+    "DELETE",
+]
+paths = ["/api/**"]
 placeholder = "fnox-proxy-placeholder-openrouter"
-
-[secrets]
-RADIUS_API_KEY = { value = "RADIUS_API_KEY", env = true }
-OPENROUTER_API_KEY = { value = "OPENROUTER_API_KEY", env = true }
-GITHUB_TOKEN = { value = "GITHUB_TOKEN", env = false }
-GITHUB_ENTERPRISE_TOKEN = { value = "GITHUB_ENTERPRISE_TOKEN", env = false }
-CLAUDE_CODE_OAUTH_TOKEN = { value = "CLAUDE_CODE_OAUTH_TOKEN", env = false }
-ANTHROPIC_API_KEY = { value = "ANTHROPIC_API_KEY", env = false }
-VERCEL_TOKEN = { provider = "doppler", value = "VERCEL_TOKEN" }
-VERCEL_TEAM_ID = { provider = "doppler", value = "VERCEL_TEAM_ID" }
-MODAL_TOKEN_ID = { provider = "doppler", value = "MODAL_TOKEN_ID" }
-MODAL_TOKEN_SECRET = { provider = "doppler", value = "MODAL_TOKEN_SECRET" }
-TS_AUTHKEY= { provider = "doppler", value = "TS_AUTHKEY" }
-INFISICAL_AGENT_VAULT_PROXY_TOKEN= { provider = "doppler", value = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZ2VudFZhdWx0UHJveHlJZCI6IjlmYWY5ZjYyLTgyZjgtNGIwYi1iYzY5LWZjNWRjYTRkODM1NSIsIm9yZ0lkIjoiZjVlZjQzYjItNjQyYi00NzkxLTk4NjMtZjRiODBlMWFjNjMzIiwiYXV0aFRva2VuVHlwZSI6ImFnZW50VmF1bHRQcm94eUFjY2Vzc1Rva2VuIiwidG9rZW5WZXJzaW9uIjoxLCJpYXQiOjE3OTY2NDAxODl9.tF69wc0O2yUOj0h2UVrmyC7EarSvgICkuM5shjRZFsI" }
