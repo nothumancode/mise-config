@@ -1,8 +1,28 @@
 #!/usr/bin/env bash
 #MISE description="Write bash completions for mise-managed CLIs (bash-completion lazy-loads them)"
+#MISE sources=[
+#MISE   "{{ mise_bin }}",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/gh/latest/*/bin/gh",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/gh/latest/bin/gh",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/herdr/latest/herdr",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/rex/latest/rex",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/uv/latest/*/uv",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/pnpm/latest/pnpm",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/codex/latest/bin/codex",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/fnox/latest/fnox",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/doppler/latest/doppler",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/delta/latest/*/delta",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/ripgrep/latest/*/rg",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/fd/latest/*/fd",
+#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/helix/latest/*/contrib/completion/hx.bash",
+#MISE ]
+#MISE outputs=[
+#MISE   "{{ env.BASH_COMPLETION_USER_DIR | default(value=xdg_data_home ~ '/bash-completion', boolean=true) }}/completions/*",
+#MISE ]
 # bash-completion reads ~/.local/share/bash-completion/completions/<command> on
 # the first <Tab> after that command, so these cost nothing at shell startup.
-# Rerun after adding or upgrading tools: mise run bash:completions
+# Skipped by mise while none of the tracked binaries or this script changed and
+# outputs exist. Force a rerun with: mise run --force bash:completions
 set -euo pipefail
 
 dir=${BASH_COMPLETION_USER_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion}/completions
@@ -26,7 +46,6 @@ gen mise mise completion bash
 gen gh gh completion -s bash
 gen herdr herdr completion bash
 gen rex rex completion bash
-gen oh-my-posh oh-my-posh completion bash
 gen uv uv generate-shell-completion bash
 gen uvx uvx --generate-shell-completion bash
 gen pnpm pnpm completion bash

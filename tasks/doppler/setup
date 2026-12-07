@@ -1,8 +1,13 @@
-#!/usr/bin/env -S mise exec doppler -- bash
+#!/usr/bin/env bash
 #MISE description="Persists doppler token to local cache if DOPPLER_TOKEN is defined."
+#MISE tools={doppler="latest"}
+#MISE skip_if='[ -s "${DOPPLER_CONFIG_DIR:-$HOME/.doppler}/.doppler.yaml" ] && stored=$(doppler configure get token --no-read-env --no-check-version --plain --scope / 2>/dev/null) && [ -n "$stored" ] && { [ -z "${DOPPLER_TOKEN:-}" ] || [ "$stored" = "$DOPPLER_TOKEN" ]; }'
+# Skipped by mise while a root token is already persisted and DOPPLER_TOKEN is
+# unset or matches it. Force a rerun with: mise run --force doppler:setup
+set -euo pipefail
 
-if [[ ! -z "$DOPPLER_TOKEN" ]]; then
-  doppler configure set token --no-read-env --silent --scope "/" "$DOPPLER_TOKEN"
+if [[ -n "${DOPPLER_TOKEN:-}" ]]; then
+  doppler configure set token --no-read-env --no-check-version --silent --scope "/" "$DOPPLER_TOKEN"
   echo "doppler token persisted locally..."
 else
   echo "set DOPPLER_TOKEN env var for local persistence of the token..."

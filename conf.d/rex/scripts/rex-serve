@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Make the Rex server run and listen for remote clients. Run it with
 # `mise run rex:serve`, which sets the variables below from [vars] in
-# ../mise.toml; `mise bootstrap` runs it too.
+# ../mise.toml; `mise bootstrap` runs it too. Pass `--check` to exit 0 iff the
+# server is already running, listening as asked, and persisted (used by
+# `rex:serve`'s `skip_if`).
 #
 #   REX_EXPOSE=tailscale  join the tailnet as a device of its own (Tailscale
 #                         built into Rex), reachable at https://NAME.<tailnet>.ts.net.
@@ -30,6 +32,12 @@ die() {
   say "$*"
   exit 1
 }
+
+check=false
+if [ "${1:-}" = "--check" ]; then
+  check=true
+  shift
+fi
 
 mode=${REX_EXPOSE:?set REX_EXPOSE to tailscale or http, or use: mise run rex:serve}
 # Not for the server: it would pass the key on to every terminal.
@@ -68,13 +76,21 @@ esac
 status() { "$rex" server status --autostart=false --json 2>/dev/null; }
 running() { status >/dev/null; }
 stopped() { ! running; }
-exposed() {
+exposed_json() {
   if [ "$mode" = http ]; then
-    status | jq -e --arg e "$listen" \
+    jq -e --arg e "$listen" \
       'any(.listeners[]?; .endpoint == $e and .admission == "anonymous")' >/dev/null
   else
-    status | jq -e '(.tailscale.state // "disabled") != "disabled"' >/dev/null
+    jq -e '(.tailscale.state // "disabled") != "disabled"' >/dev/null
   fi
+}
+exposed() { status | exposed_json; }
+systemd_dropin_want() {
+  local unit exec_start
+  unit=$(sc show -p FragmentPath --value rex.service)
+  exec_start=$(sed -n 's/^ExecStart=\(..*\)$/\1/p' "$unit" 2>/dev/null | tail -n 1)
+  printf "# Written by \`mise run rex:serve\` (REX_EXPOSE=%s), which replaces this file.\n[Service]\nExecStart=\nExecStart=%s %s" \
+    "$mode" "${exec_start:-$rex server run --log-format text}" "${args[*]}"
 }
 # wait_for SECONDS COMMAND...
 wait_for() {
@@ -87,17 +103,34 @@ wait_for() {
 }
 restarting() { say "the server does not listen as asked ($mode): restarting it, which ends its sessions"; }
 
+if $check; then
+  st=$(status) || exit 1
+  if [ "$mode" = http ]; then
+    exposed_json <<<"$st" || exit 1
+  else
+    jq -e '(.tailscale.state // "") == "running" and (.tailscale.https.state // "") == "available"' <<<"$st" >/dev/null || exit 1
+  fi
+  if [ -d /run/systemd/system ] && systemctl --user show-environment >/dev/null 2>&1; then
+    sc() { systemctl --user "$@"; }
+    sc --quiet is-enabled rex.socket 2>/dev/null || exit 1
+    sc --quiet is-enabled rex.service 2>/dev/null || exit 1
+    dropin=${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/rex.service.d/10-mise-expose.conf
+    want=$(systemd_dropin_want)
+    [ -r "$dropin" ] && [ "$(cat "$dropin")" = "$want" ] || exit 1
+    sc --quiet is-active rex.service || ! sc --quiet is-active rex.socket || exit 1
+  elif [ "$(uname -s)" = Darwin ]; then
+    file=${XDG_STATE_HOME:-$HOME/.local/state}/rex-serve/args
+    [ -r "$file" ] && [ "$(cat "$file")" = "$(printf '%s\n' "${args[@]}")" ] || exit 1
+  fi
+  exit 0
+fi
+
 if [ -d /run/systemd/system ] && systemctl --user show-environment >/dev/null 2>&1; then
   sc() { systemctl --user "$@"; }
   sc --quiet is-enabled rex.socket 2>/dev/null || "$rex" server install
-  unit=$(sc show -p FragmentPath --value rex.service)
-  exec_start=$(sed -n 's/^ExecStart=\(..*\)$/\1/p' "$unit" 2>/dev/null | tail -n 1)
   dropin=${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/rex.service.d/10-mise-expose.conf
-  want="# Written by \`mise run rex:serve\` (REX_EXPOSE=$mode), which replaces this file.
-[Service]
-ExecStart=
-ExecStart=${exec_start:-$rex server run --log-format text} ${args[*]}"
-  if [ "$(cat "$dropin" 2>/dev/null)" != "$want" ]; then
+  want=$(systemd_dropin_want)
+  if [ ! -r "$dropin" ] || [ "$(cat "$dropin")" != "$want" ]; then
     mkdir -p "${dropin%/*}"
     printf '%s\n' "$want" >"$dropin"
     sc daemon-reload

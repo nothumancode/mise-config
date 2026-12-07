@@ -38,7 +38,7 @@ if ! { [ "$src" -ef "$bin/rex" ] || cmp -s "$src" "$bin/rex"; }; then
   mv -f "$bin/.rex.new" "$bin/rex"
   echo "rex $MISE_TOOL_VERSION is in $bin. A running server keeps its version until it restarts."
 fi
-ln -sfn rex "$bin/rex-open"
+[ "$(readlink "$bin/rex-open" 2>/dev/null || true)" = rex ] || ln -sfn rex "$bin/rex-open"
 for other in /usr/local/bin/rex /usr/bin/rex; do
   if [ -e "$other" ]; then
     echo "rex: $other is another rex. Keep one: https://www.superlogical.com/rex/docs/linux/upgrading#changing-how-rex-is-installed" >&2
@@ -68,4 +68,5 @@ rex_tailscale_hostname = ""
 description = "Start the Rex server, or restart it, so that it listens on the tailnet or plain HTTP ([vars] rex_expose)"
 tools = { jq = "latest" }
 env = { REX_EXPOSE = "{{ vars.rex_expose }}", REX_HTTP_LISTEN = "{{ vars.rex_http_listen }}", REX_TAILSCALE_HOSTNAME = "{{ vars.rex_tailscale_hostname }}" }
-run = "{{ xdg_config_home }}/mise/conf.d/rex/scripts/rex-serve"
+skip_if = "{{ (mise_config_dir ~ '/conf.d/rex/scripts/rex-serve') | quote }} --check"
+run = "{{ (mise_config_dir ~ '/conf.d/rex/scripts/rex-serve') | quote }}"
