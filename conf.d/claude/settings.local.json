@@ -1,5 +1,5 @@
 {
-    "skillOverrides": {
+  "skillOverrides": {
     "anthropic-skills:built-in-browser": "off",
     "anthropic-skills:pptx": "off",
     "anthropic-skills:google-workspace": "off",
