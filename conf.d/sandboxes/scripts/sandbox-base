@@ -26,8 +26,9 @@ if [[ -z $DOPPLER_TOKEN ]]; then
 fi
 export DOPPLER_TOKEN
 
-# from the plain image, not from the current base snapshot
-export SANDBOX_BASE_SNAPSHOT=
+# from the plain image, not from the current base snapshot, and with no
+# public Rex port
+export SANDBOX_BASE_SNAPSHOT= SANDBOX_PUBLISH_REX=0
 
 sandbox create --name "$name" --timeout 45m --vcpus 4 --non-persistent --silent
 # non-persistent: removing it leaves no snapshot behind but the one taken below

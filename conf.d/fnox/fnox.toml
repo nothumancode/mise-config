@@ -9,6 +9,8 @@ GH_HOST = { value = "GITHUB_ENTERPRISE_HOST", env = false }
 ATLASSIAN_API_TOKEN = { value = "ATLASSIAN_API_TOKEN", env = false }
 ATLASSIAN_API_USERNAME = { value = "ATLASSIAN_API_USERNAME", env = false }
 ATLASSIAN_BASE_URL = { value = "ATLASSIAN_BASE_URL", env = false }
+LF_OAUTH_CLIENT_ID= { provider = "doppler", value = "LF_OAUTH_CLIENT_ID", env = false }
+LF_OAUTH_CLIENT_SECRET= { provider = "doppler", value = "LF_OAUTH_CLIENT_SECRET", env = false }
 
 [profiles.dev.secrets]
 GH_TOKEN = { value = "GITHUB_TOKEN", env = false }
@@ -16,7 +18,6 @@ VERCEL_TOKEN= { provider = "doppler", value = "VERCEL_TOKEN" }
 VERCEL_TEAM_ID= { provider = "doppler", value = "VERCEL_TEAM_ID" }
 MODAL_TOKEN_ID= { provider = "doppler", value = "MODAL_TOKEN_ID" }
 MODAL_TOKEN_SECRET= { provider = "doppler", value = "MODAL_TOKEN_SECRET" }
-TS_AUTHKEY= { provider = "doppler", value = "TS_AUTHKEY" }
 
 [profiles.claude-api.secrets]
 ANTHROPIC_API_KEY = { value = "ANTHROPIC_API_KEY", env = false }
@@ -25,6 +26,7 @@ ANTHROPIC_API_KEY = { value = "ANTHROPIC_API_KEY", env = false }
 RADIUS_API_KEY= { value = "RADIUS_API_KEY", env = true }
 OPENROUTER_API_KEY= { value = "OPENROUTER_API_KEY", env = true }
 CLAUDE_CODE_OAUTH_TOKEN= { value = "CLAUDE_CODE_OAUTH_TOKEN", env = false }
+TS_AUTHKEY= { value = "TS_AUTHKEY", env = false }
 
 [daemon]
 enabled = true

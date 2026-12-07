@@ -1,36 +1,56 @@
 #!/usr/bin/env bash
-# Vercel Sandbox CLI wrapper ([wrappers.sandbox] in ../mise.toml): new
-# sandboxes start from the base snapshot, in which `mise bootstrap` of this
-# repo already ran (`mise run sandbox:base` builds it). Tools, dotfiles, gh
-# logins and the Doppler token (in ~/.doppler, saved by doppler:setup) are
-# there from the first prompt, so nothing is passed in as an env var.
+# Vercel Sandbox CLI wrapper ([wrappers.sandbox] in ../mise.toml).
 #
-# create / sh / run get `--snapshot <id>` unless they name a --snapshot or an
-# --image. The ID is in ../base-snapshot. SANDBOX_BASE_SNAPSHOT=snap_… starts
-# from another snapshot, SANDBOX_BASE_SNAPSHOT= (empty) from the plain image.
+# create / sh / run start from the base snapshot, in which `mise bootstrap` of
+# this repo already ran (`mise run sandbox:base` builds it). Tools, dotfiles,
+# gh logins and the Doppler token (in ~/.doppler, saved by doppler:setup) are
+# there from the first prompt. They get `--snapshot <id>` unless they name a
+# --snapshot or an --image. The ID is in ../base-snapshot;
+# SANDBOX_BASE_SNAPSHOT=snap_… starts from another snapshot,
+# SANDBOX_BASE_SNAPSHOT= (empty) from the plain image.
+#
+# They also get ENV=…/enter.sh, so that entering the sandbox reads ~/.bashrc
+# (see ../enter.sh), and create / sh publish port 7297: the Rex server, which
+# the first shell starts on plain HTTP (conf.d/rex/scripts/rex-sandbox).
+# `sandbox domain <name> 7297` prints its address. Rex lets in anyone who
+# reaches it, with no sign-in, and that address is public: whoever has it gets
+# a shell with this sandbox's secrets. SANDBOX_PUBLISH_REX=0 leaves it closed.
 set -euo pipefail
+
+rex_port=7297
 
 case "${1-}" in
   create | sh | run) ;;
   *) exec sandbox "$@" ;;
 esac
 
+has_image=false
+has_rex_port=false
 for arg in "${@:2}"; do
   case "$arg" in
     --) break ;;
-    --snapshot | --snapshot=* | -s | -s=* | --image | --image=*) exec sandbox "$@" ;;
+    --snapshot | --snapshot=* | -s | -s=* | --image | --image=*) has_image=true ;;
+    "$rex_port" | --publish-port="$rex_port" | -p="$rex_port") has_rex_port=true ;;
   esac
 done
 
-if [[ -v SANDBOX_BASE_SNAPSHOT ]]; then
-  snapshot=$SANDBOX_BASE_SNAPSHOT
-else
-  file=$(dirname "$(realpath "${BASH_SOURCE[0]}")")/../base-snapshot
-  snapshot=$(cat "$file" 2>/dev/null || true)
-  if [[ -z $snapshot ]]; then
-    echo "sandbox-wrapper: no base snapshot yet (mise run sandbox:base), starting from the plain image" >&2
-  fi
-fi
-[[ -n $snapshot ]] || exec sandbox "$@"
+extra=(--env 'ENV=$HOME/.config/mise/conf.d/sandboxes/enter.sh')
 
-exec sandbox "$1" --snapshot "$snapshot" "${@:2}"
+if [[ $1 != run && ${SANDBOX_PUBLISH_REX-1} != 0 ]] && ! $has_rex_port; then
+  extra+=(--publish-port "$rex_port")
+fi
+
+if ! $has_image; then
+  if [[ -v SANDBOX_BASE_SNAPSHOT ]]; then
+    snapshot=$SANDBOX_BASE_SNAPSHOT
+  else
+    file=$(dirname "$(realpath "${BASH_SOURCE[0]}")")/../base-snapshot
+    snapshot=$(cat "$file" 2>/dev/null || true)
+    if [[ -z $snapshot ]]; then
+      echo "sandbox-wrapper: no base snapshot yet (mise run sandbox:base), starting from the plain image" >&2
+    fi
+  fi
+  [[ -z $snapshot ]] || extra+=(--snapshot "$snapshot")
+fi
+
+exec sandbox "$1" "${extra[@]}" "${@:2}"

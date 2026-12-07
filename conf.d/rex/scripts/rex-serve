@@ -8,8 +8,7 @@
 #   REX_EXPOSE=tailscale  join the tailnet as a device of its own (Tailscale
 #                         built into Rex), reachable at https://NAME.<tailnet>.ts.net.
 #                         The first sign-in needs a one-time auth key, from
-#                         TS_AUTHKEY or else from fnox's dev profile
-#                         (fnox --profile dev get TS_AUTHKEY);
+#                         TS_AUTHKEY or else from fnox (fnox get TS_AUTHKEY);
 #                         the server keeps its login after that.
 #   REX_EXPOSE=http       plain HTTP on REX_HTTP_LISTEN. Rex cannot tell these
 #                         callers apart: anyone who can reach the port gets a
@@ -219,11 +218,11 @@ wait_for 30 settled || true
 if [ "$(ts)" = needs_login ]; then
   # Only asked for here, so a server that is signed in needs no secret store.
   if [ -z "$authkey" ] && command -v fnox >/dev/null; then
-    authkey=$(fnox --profile dev get TS_AUTHKEY 2>/dev/null) || authkey=
+    authkey=$(fnox get TS_AUTHKEY 2>/dev/null) || authkey=
   fi
   if [ -z "$authkey" ]; then
     link=$(ts .auth_url)
-    die "the server is not signed in to Tailscale: run this again with a one-time auth key in TS_AUTHKEY or in fnox's dev profile${link:+, or open $link}"
+    die "the server is not signed in to Tailscale: run this again with a one-time auth key in TS_AUTHKEY or in fnox${link:+, or open $link}"
   fi
   say "signing in to Tailscale as $name with TS_AUTHKEY"
   # A key only counts when the device is turned on, so turn it off first. The

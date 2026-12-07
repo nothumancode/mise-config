@@ -4,14 +4,22 @@
 # background: `mise run rex:serve`, output in ~/.local/state/rex-sandbox.log.
 # Does nothing outside a Vercel sandbox.
 #
+# A sandbox serves plain HTTP on port 7297 and lets in anyone who reaches it,
+# so that machines without Tailscale can connect: on first use this writes
+# rex_expose = "http" to ../mise.local.toml, which git ignores (change it
+# there to use Tailscale in this sandbox). Only a published port is reachable
+# from outside: sandbox-wrapper publishes 7297 at https://<domain>.vercel.run,
+# a public address (`sandbox domain <name> 7297`).
+#
 # Not from `mise bootstrap`: a sandbox has no systemd, its processes end with
 # the session, and in a sandbox bootstrap builds the base snapshot (see
 # conf.d/sandboxes), which holds files only. Signing in to Tailscale there
 # would also give every sandbox started from it the same tailnet device.
 #
-# The sandbox's only address is link-local (169.254.x.x), and Tailscale counts
-# that as offline: the server would wait at needs_login. A /32 address on the
-# same interface fixes it; outgoing traffic keeps its source address.
+# With Tailscale: the sandbox's only address is link-local (169.254.x.x), and
+# Tailscale counts that as offline, so the server would wait at needs_login.
+# A /32 address on the same interface fixes it; outgoing traffic keeps its
+# source address.
 set -euo pipefail
 
 [ -e /run/vercel/share/sandbox-init ] || exit 0
@@ -27,6 +35,15 @@ exec 9>"$log.lock"
 flock -n 9 || exit 0 # another shell is starting it
 exec >>"$log" 2>&1
 echo "--- $(date -u +%FT%TZ)"
+
+local_toml=$(dirname "$(realpath "${BASH_SOURCE[0]}")")/../mise.local.toml
+if [ ! -e "$local_toml" ]; then
+  printf '%s\n' \
+    '# This sandbox only (written by scripts/rex-sandbox); git ignores this file.' \
+    '# Plain HTTP, open to anyone who reaches port 7297 (see ../mise.toml).' \
+    '[vars]' \
+    'rex_expose = "http"' >"$local_toml"
+fi
 
 if ! ip -4 -o addr show scope global | grep -v ' inet 169\.254\.' | grep -q ' inet '; then
   dev=$(ip -4 route show default | awk '{ print $5; exit }')

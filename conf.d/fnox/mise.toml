@@ -8,3 +8,6 @@ DOPPLER_CONFIG = "dev"
 
 [dotfiles]
 "~/.config/fnox/config.toml" = { mode = "symlink", source = "fnox.toml" }
+"~/.local/bin/fsg" = { mode = "symlink", source = "scripts/fnox-set-global.sh" }
+"~/.local/bin/dg" = { mode = "symlink", source = "scripts/doppler-get.sh" }
+"~/.local/bin/ds" = { mode = "symlink", source = "scripts/doppler-set.sh" }
