@@ -5,7 +5,7 @@ modal = "pipx:modal"
 [tools]
 sandbox = "latest"
 modal = "latest"
-jq = "latest" # lf-sandbox
+jq = "latest"      # lf-sandbox
 
 # passes DOPPLER_TOKEN into sandboxes, see the script
 [wrappers.sandbox]
@@ -13,4 +13,3 @@ command = "sandbox-wrapper"
 
 [dotfiles]
 "~/.local/bin/sandbox-wrapper" = { source = "scripts/sandbox-wrapper", mode = "symlink" }
-"~/.local/bin/lf-sandbox" = { source = "scripts/lf-sandbox", mode = "symlink" }
