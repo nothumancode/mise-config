@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# `sandbox sh` with the fnox secrets of the lf profile as default env vars of
+# the new sandbox. `--profile lf` layers lf's secrets over the top-level
+# [secrets] (the default profile), so both are passed and lf wins where they
+# share a key. `--all` includes the `env = false` secrets.
+#
+# Each secret is exported here and passed as `-e KEY`, which makes sandbox read
+# the value from its environment: that keeps the values out of the process list.
+#
+# Arguments go to `sandbox sh` after the secrets, so a later `-e KEY=…` there
+# overrides one. Usage: lf-sandbox [sandbox sh options]
+set -euo pipefail
+
+secrets=$(fnox --profile lf export --all --format json)
+
+# NUL-separated key/value pairs, so values may hold any character but NUL
+envs=()
+while IFS= read -r -d '' key && IFS= read -r -d '' value; do
+  export "$key=$value"
+  envs+=(-e "$key")
+done < <(jq -j '.secrets | to_entries[] | "\(.key)\u0000\(.value)\u0000"' <<<"$secrets")
+wait $! || { echo "lf-sandbox: could not read the fnox export" >&2; exit 1; }
+
+exec sandbox sh "${envs[@]}" "$@"

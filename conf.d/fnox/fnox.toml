@@ -3,25 +3,28 @@ type = "doppler"
 project = "default"
 config = "dev"
 
-[providers.age]
-type = "age"
-recipients = [
-  "age1fx6p7s6mlv86djgql450g26ke989yev5tagxp7uyzu6fussaq4jsnga9x3"
-]
+[profiles.lf.secrets]
+GH_TOKEN = { value = "GITHUB_ENTERPRISE_TOKEN", env = false }
+GH_HOST = { value = "GITHUB_ENTERPRISE_HOST", env = false }
+ATLASSIAN_API_TOKEN = { value = "ATLASSIAN_API_TOKEN", env = false }
+ATLASSIAN_API_USERNAME = { value = "ATLASSIAN_API_USERNAME", env = false }
+ATLASSIAN_BASE_URL = { value = "ATLASSIAN_BASE_URL", env = false }
 
-[secrets]
-RADIUS_API_KEY= { value = "RADIUS_API_KEY", env = true }
-OPENROUTER_API_KEY= { value = "OPENROUTER_API_KEY", env = true }
-GITHUB_TOKEN= { value = "GITHUB_TOKEN", env = false }
-GITHUB_ENTERPRISE_TOKEN= { value = "GITHUB_ENTERPRISE_TOKEN", env = false }
-CLAUDE_CODE_OAUTH_TOKEN= { value = "CLAUDE_CODE_OAUTH_TOKEN", env = false }
-ANTHROPIC_API_KEY= { value = "ANTHROPIC_API_KEY", env = false }
+[profiles.dev.secrets]
+GH_TOKEN = { value = "GITHUB_TOKEN", env = false }
 VERCEL_TOKEN= { provider = "doppler", value = "VERCEL_TOKEN" }
 VERCEL_TEAM_ID= { provider = "doppler", value = "VERCEL_TEAM_ID" }
 MODAL_TOKEN_ID= { provider = "doppler", value = "MODAL_TOKEN_ID" }
 MODAL_TOKEN_SECRET= { provider = "doppler", value = "MODAL_TOKEN_SECRET" }
 TS_AUTHKEY= { provider = "doppler", value = "TS_AUTHKEY" }
-INFISICAL_AGENT_VAULT_PROXY_TOKEN= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBUamlaSXF0Z2RoQnFDemJDU3BJcVVQSWpxTjVrY01DODVmNURLMDM2SGlBClEzRnhQaENZaHU4UXJFRzFxL1V2S1ZieklDM04wMG9uMXFkMml0RjNUbzQKLT4gdCEtZ3JlYXNlIGoiWS4KTHdpT1B6SEYzKzJDNC9pdVFhbDkKLS0tIHI5MmpsK1RZMmlnTEM0VGsraDVwdWtkTmphMHBrZmo3L0t6VmlCdGN2eTQKfjFuJoDAkCvEkTbFJ/SJ0VCGF7lhg05qYa5DhGXafStrNR4RGoC4X9nCbSZ2AE/5jWhH9arSNcw1AHSsPAUskN8+VhJtOqX2nm58RfFY8KhvCHseHV77NWST0c9KOsHfR6OvAP9/F0nI5grlfbtP9S6JX8vBpTxh3WKtfgeRfBoQgi7cq1KpT0/FaY4TOLsELK0tvpgv4zt/mTW4WJTpXguOefPRM5pvYTVYPGpvmbaI/muDBqbgp/O9ROWFir2GsR3gsnp09UGv73Is+wLEDOXRcq7V0sx5lED4/QFi8JitZF8yMN8hh9zXbNwyrYdKjS5yXJQCwh8/vCV3W3H1KZq+OZnhSDf2W+SlGRo3D58vZdM84MRmvruwOCbeEX5NhPxU8bTZbvy0LELg/L5SF6M6gAqMB5xCtbeZwz7ze1uKm8H1SDDobd5ED0lMeF089kvfpQGC/SUdGTLUFwWgIHCoXT+zUTBIqw==" }
+
+[profiles.claude-api.secrets]
+ANTHROPIC_API_KEY = { value = "ANTHROPIC_API_KEY", env = false }
+
+[secrets]
+RADIUS_API_KEY= { value = "RADIUS_API_KEY", env = true }
+OPENROUTER_API_KEY= { value = "OPENROUTER_API_KEY", env = true }
+CLAUDE_CODE_OAUTH_TOKEN= { value = "CLAUDE_CODE_OAUTH_TOKEN", env = false }
 
 [daemon]
 enabled = true
