@@ -95,6 +95,16 @@ methods = ["GET", "POST", "DELETE"]
 paths = ["/v1/**", "/mcp", "/mcp/**"]
 placeholder = "fnox-proxy-placeholder-radius"
 
+# Logfire EU MCP server, sent as `Authorization: Bearer ${LOGFIRE_TOKEN}` by
+# pi's mcp.json. pi's OTLP exporters bypass the proxy (see conf.d/pi/mise.toml).
+[[proxy.rules]]
+secret = "LOGFIRE_TOKEN"
+domain = "logfire-eu.pydantic.dev"
+header = "authorization"
+methods = ["GET", "POST", "DELETE"]
+paths = ["/mcp", "/mcp/**"]
+placeholder = "fnox-proxy-placeholder-logfire"
+
 [[proxy.rules]]
 secret = "OPENROUTER_API_KEY"
 domain = "openrouter.ai"

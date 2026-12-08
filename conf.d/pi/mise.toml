@@ -5,7 +5,26 @@ pi = "latest"
 [wrappers.pi]
 command = "fnox"
 args = ["proxy", "run", "--", "pi"]
-env = { RUST_LOG = "error" }
+
+# Telemetry to Logfire EU via @desek/pi-opentelemetry (settings.json packages).
+# The extension reads only the environment. Its OTLP exporters build their own
+# https.Agent and ignore HTTPS_PROXY, so the fnox placeholder would reach
+# Logfire unswapped (401): the real token goes in the header instead (bare, no
+# "Bearer"). fnox strips LOGFIRE_TOKEN itself but keeps this variable. The
+# Logfire MCP server (mcp.json) does go through the proxy rule.
+[wrappers.pi.env]
+RUST_LOG = "error"
+PI_OTEL_ENABLE = "1"
+OTEL_TRACES_EXPORTER = "otlp"
+OTEL_METRICS_EXPORTER = "otlp"
+OTEL_LOGS_EXPORTER = "otlp"
+OTEL_EXPORTER_OTLP_PROTOCOL = "http/protobuf"
+OTEL_EXPORTER_OTLP_ENDPOINT = "https://logfire-eu.pydantic.dev"
+OTEL_EXPORTER_OTLP_HEADERS = "Authorization={{ env.LOGFIRE_TOKEN | default(value='') }}"
+OTEL_LOG_USER_PROMPTS = "1"
+OTEL_LOG_ASSISTANT_RESPONSES = "1"
+OTEL_LOG_TOOL_DETAILS = "1"
+OTEL_LOG_TOOL_CONTENT = "1"
 
 [dotfiles]
 "~/.pi/agent/settings.json" = "settings.json"

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Claude Code's otelHeadersHelper: prints the OTLP headers for Logfire as JSON.
+# Logfire takes the write token as the bare Authorization value, no "Bearer".
+# The fnox shell hook exports LOGFIRE_TOKEN; outside a shell, read it from the
+# global fnox config (gcp-kms provider, so this needs gcloud ADC).
+set -euo pipefail
+
+token="${LOGFIRE_TOKEN:-}"
+if [[ -z $token ]]; then
+  token="$(fnox --config "$HOME/.config/fnox/config.toml" --if-missing error get LOGFIRE_TOKEN)"
+fi
+jq -nc --arg token "$token" '{Authorization: $token}'

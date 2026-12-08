@@ -12,7 +12,8 @@
     "npm:pi-open-tui",
     "npm:@nothumanwork/pi-tps",
     "npm:@nothumanwork/pi-worktree",
-    "npm:@nothumanwork/pi-context-management"
+    "npm:@nothumanwork/pi-context-management",
+    "npm:@desek/pi-opentelemetry"
   ],
   "lastChangelogVersion": "1.8.0",
   "extensionChangelogVersions": {
