@@ -43,6 +43,12 @@ mode=${REX_EXPOSE:?set REX_EXPOSE to tailscale or http, or use: mise run rex:ser
 # Not for the server: it would pass the key on to every terminal.
 authkey=${TS_AUTHKEY:-}
 unset TS_AUTHKEY
+if [ -e /run/vercel/share/sandbox-init ]; then
+  # Older sandbox sessions wrote rex_expose = "http" to mise.local.toml.
+  # Never admit anonymous clients there; enroll from fnox on first use.
+  mode=tailscale
+  authkey=
+fi
 # In a Rex terminal this names that terminal's server, which may be remote.
 unset REX_SERVER
 
@@ -81,7 +87,8 @@ exposed_json() {
     jq -e --arg e "$listen" \
       'any(.listeners[]?; .endpoint == $e and .admission == "anonymous")' >/dev/null
   else
-    jq -e '(.tailscale.state // "disabled") != "disabled"' >/dev/null
+    jq -e '(.tailscale.state // "disabled") != "disabled" and
+      all(.listeners[]?; .admission != "anonymous")' >/dev/null
   fi
 }
 exposed() { status | exposed_json; }
@@ -105,9 +112,8 @@ restarting() { say "the server does not listen as asked ($mode): restarting it, 
 
 if $check; then
   st=$(status) || exit 1
-  if [ "$mode" = http ]; then
-    exposed_json <<<"$st" || exit 1
-  else
+  exposed_json <<<"$st" || exit 1
+  if [ "$mode" = tailscale ]; then
     jq -e '(.tailscale.state // "") == "running" and (.tailscale.https.state // "") == "available"' <<<"$st" >/dev/null || exit 1
   fi
   if [ -d /run/systemd/system ] && systemctl --user show-environment >/dev/null 2>&1; then

@@ -1,4 +1,5 @@
 [tools]
+1password = "2.43.0"
 age = "latest"
 fd = "latest"
 fzf = "latest"
@@ -20,7 +21,7 @@ depends = [
 
 [settings]
 experimental = true
-minimum_release_age = "0s"
+minimum_release_age = "0d"
 install_layout = "identity"
 age.strict = false
 

@@ -3,17 +3,23 @@
     "radius": {
       "type": "http",
       "url": "https://radius.pi.dev/mcp",
-      "auth": { "provider": "radius" }
+      "auth": {
+        "provider": "radius"
+      }
     },
     "fnox": {
       "type": "stdio",
       "command": "fnox",
-      "args": ["mcp"]
+      "args": [
+        "mcp"
+      ]
     },
     "cns": {
       "type": "stdio",
       "command": "cns",
-      "args": ["mcp"]
+      "args": [
+        "mcp"
+      ]
     }
   }
 }

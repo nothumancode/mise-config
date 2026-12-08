@@ -28,5 +28,8 @@
     "openai/gpt-6.2-astra",
     "openai/gpt-6.2-sol",
     "radius/gemini-4-neon"
-  ]
+  ],
+  "compaction": {
+    "enabled": false
+  }
 }

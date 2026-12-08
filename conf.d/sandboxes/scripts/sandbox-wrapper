@@ -10,14 +10,10 @@
 # SANDBOX_BASE_SNAPSHOT= (empty) from the plain image.
 #
 # They also get ENV=…/enter.sh, so that entering the sandbox reads ~/.bashrc
-# (see ../enter.sh), and create / sh publish port 7297: the Rex server, which
-# the first shell starts on plain HTTP (conf.d/rex/scripts/rex-sandbox).
-# `sandbox domain <name> 7297` prints its address. Rex lets in anyone who
-# reaches it, with no sign-in, and that address is public: whoever has it gets
-# a shell with this sandbox's secrets. SANDBOX_PUBLISH_REX=0 leaves it closed.
+# (see ../enter.sh). Rex uses Tailscale; it needs no published port.
+# create / sh get an 8-hour workday unless given an explicit --timeout.
+# `sandbox stop <name>` ends the session early.
 set -euo pipefail
-
-rex_port=7297
 
 case "${1-}" in
   create | sh | run) ;;
@@ -25,19 +21,20 @@ case "${1-}" in
 esac
 
 has_image=false
-has_rex_port=false
+has_timeout=false
 for arg in "${@:2}"; do
   case "$arg" in
     --) break ;;
     --snapshot | --snapshot=* | -s | -s=* | --image | --image=*) has_image=true ;;
-    "$rex_port" | --publish-port="$rex_port" | -p="$rex_port") has_rex_port=true ;;
+    --timeout | --timeout=*) has_timeout=true ;;
   esac
 done
 
+# shellcheck disable=SC2016 # $HOME belongs to the sandbox shell.
 extra=(--env 'ENV=$HOME/.config/mise/conf.d/sandboxes/enter.sh')
 
-if [[ $1 != run && ${SANDBOX_PUBLISH_REX-1} != 0 ]] && ! $has_rex_port; then
-  extra+=(--publish-port "$rex_port")
+if [[ $1 != run ]] && ! $has_timeout; then
+  extra+=(--timeout 8h)
 fi
 
 if ! $has_image; then
