@@ -1,19 +1,10 @@
 [tools]
 fnox = "latest"
 doppler = "latest"
-gcloud = "latest"
 
 [env]
 DOPPLER_PROJECT = "default"
 DOPPLER_CONFIG = "dev"
-# gcloud's default project, so no `gcloud config set project` per host. With it
-# set, `gcloud auth application-default login` also writes it into ADC as
-# quota_project_id (no `set-quota-project` needed). Overrides any
-# `gcloud config set project`; use --project for one-off commands elsewhere.
-CLOUDSDK_CORE_PROJECT = "default-rodat"
-# Quota project for Google client libraries using ADC (incl. fnox's gcp-kms
-# provider), even if the ADC file has no quota_project_id.
-GOOGLE_CLOUD_QUOTA_PROJECT = "default-rodat"
 
 [dotfiles]
 "~/.config/fnox/config.toml" = { mode = "symlink", source = "config.toml" }

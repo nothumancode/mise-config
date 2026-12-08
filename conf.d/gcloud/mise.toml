@@ -1,0 +1,7 @@
+[tools]
+gcloud = "latest"
+
+[env]
+CLOUDSDK_CORE_PROJECT = "default-rodat"
+GOOGLE_CLOUD_PROJECT = "default-rodat"
+GOOGLE_CLOUD_QUOTA_PROJECT = "default-rodat"
