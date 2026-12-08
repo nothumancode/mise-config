@@ -1,10 +1,13 @@
 [tools]
 age = "latest"
+atuin = "18.25.1"
 fd = "latest"
 fzf = "latest"
+"github:thehumanworks/jev-cli" = "0.1.0"
 jq = "latest"
 ripgrep = "latest"
 usage = "latest"
+zoxide = "0.10.0"
 
 # Each task skips when already up to date; lock enforces sequence
 # gh:setup -> ghe:setup while independent tasks run in parallel.
@@ -17,6 +20,7 @@ experimental = true
 minimum_release_age = "0d"
 install_layout = "identity"
 age.strict = false
+prereleases = true
 
 [settings.npm]
 shell_out = true

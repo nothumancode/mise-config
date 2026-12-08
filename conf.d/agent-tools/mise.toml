@@ -2,4 +2,4 @@
 cns = "github:thehumanworks/capnshell"
 
 [tools]
-cns = "latest"
+cns = "2.40.0"

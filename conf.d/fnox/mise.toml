@@ -1,5 +1,6 @@
 [tools]
 fnox = "latest"
+1password = "latest"
 
 [dotfiles]
 "~/.config/fnox/config.toml" = { mode = "symlink", source = "config.toml" }

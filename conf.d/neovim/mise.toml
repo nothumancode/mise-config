@@ -8,7 +8,7 @@ ref = "f8592deab140b0d2aab338f1b581eb80aac71068"
 neovim = "aqua:neovim/neovim"
 
 [tools]
-neovim = "0.12.6"
+neovim = "0.12.7"
 "npm:typescript-language-server" = "6.1.0"
 "npm:typescript" = "6.0.3" # last major with tsserver.js
 "npm:vscode-langservers-extracted" = "4.10.0"
