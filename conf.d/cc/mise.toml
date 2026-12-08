@@ -3,9 +3,10 @@
 # cargo-zigbuild filters rustc's linker args into something `zig cc` accepts.
 # Shims in ./bin (cc, c++, ar, ranlib) are put on PATH.
 
+# Both are lazy (~420 MB, rarely used): the first cc/ar/... call installs them.
 [tools]
-zig = "latest"
-"github:rust-cross/cargo-zigbuild" = "latest"
+zig = { version = "latest", lazy = true }
+"github:rust-cross/cargo-zigbuild" = { version = "latest", lazy = true, lazy_bins = ["cargo-zigbuild"] }
 
 [env]
 _.path = ["{{config_root}}/bin"]

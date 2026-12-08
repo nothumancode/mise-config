@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #MISE description="Login to leadforensics.ghe.com via the 'gh' CLI"
-#MISE tools={gh="latest", doppler="latest"}
-#MISE wait_for=["doppler:setup", "gh:setup"]
+#MISE tools={gh="latest", fnox="latest"}
+#MISE wait_for=["gh:setup"]
 #MISE lock="gh-auth"
 #MISE sources=[
 #MISE   "{{ env.GH_CONFIG_DIR | default(value=xdg_config_home ~ '/gh', boolean=true) }}/hosts.yml",
@@ -20,7 +20,7 @@ host=leadforensics.ghe.com
 if gh auth status -h "$host" >/dev/null 2>&1; then
   echo "already logged in to $host"
 else
-  doppler secrets get GITHUB_ENTERPRISE_TOKEN -p default -c dev --plain | gh auth login -h "$host" --with-token
+  fnox get -P lf GITHUB_ENTERPRISE_TOKEN | gh auth login -h "$host" --with-token
 fi
 
 # setup-git pins the absolute gh path; only (re)write it when it differs

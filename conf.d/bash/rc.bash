@@ -90,7 +90,7 @@ if __rc_have fzf; then
   export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
   export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
   export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
-  # Vercel palette, as in helix/tmux/herdr
+  # Vercel palette, as in Neovim/tmux/herdr
   export FZF_DEFAULT_OPTS="--layout=reverse --info=inline-right --prompt='› ' --pointer='›' --marker='+' --gutter=' '
     --color=fg:#a1a1a1,fg+:#ededed,bg+:#1a1a1a,hl:#52a8ff,hl+:#52a8ff,query:#ededed,gutter:-1
     --color=prompt:#ededed,pointer:#ededed,marker:#62c073,info:#666666,header:#666666,spinner:#666666

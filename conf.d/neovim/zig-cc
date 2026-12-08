@@ -1,0 +1,5 @@
+#!/bin/sh
+# tree-sitter build needs a single compiler executable; the project's cc is a
+# Rust linker (cargo-zigbuild) that requires rustc even for standalone C.
+# Override tree-sitter's Rust target triple with Zig's native Linux spelling.
+exec zig cc -fno-sanitize=all "$@" -target "$(uname -m)-linux-gnu"

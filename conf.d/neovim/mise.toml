@@ -1,0 +1,51 @@
+# Home Manager's editor config is the source of truth. Keep a private pinned
+# checkout, not the user's working ~/nixos tree. Repos deploy before dotfiles.
+[bootstrap.repos."~/.local/share/mise/nvim-nixos"]
+url = "https://github.com/nothumancode/nixos"
+ref = "f8592deab140b0d2aab338f1b581eb80aac71068"
+
+[tool_alias]
+neovim = "aqua:neovim/neovim"
+
+[tools]
+neovim = "0.12.6"
+"npm:typescript-language-server" = "6.1.0"
+"npm:typescript" = "6.0.3" # last major with tsserver.js
+"npm:vscode-langservers-extracted" = "4.10.0"
+"npm:yaml-language-server" = "latest"
+"npm:@fsouza/prettierd" = "latest"
+"npm:basedpyright" = "latest"
+"pypi:ruff" = "latest"
+"npm:bash-language-server" = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+taplo = "latest"
+lua-language-server = "latest"
+stylua = "latest"
+# uv, python, node, fzf, rg and fd already come from the global config.
+
+[tools."http:tree-sitter"]
+version = "0.26.13"
+url = "https://github.com/tree-sitter/tree-sitter/releases/download/v{{ version }}/tree-sitter-{{ os() }}-{{ arch() }}.gz"
+bin = "tree-sitter"
+platforms.linux-x64.checksum = "sha256:c9c8bef027658d60249ca4fc0663578ceb2e2029346bb8702e091e20d7716475"
+platforms.linux-arm64.checksum = "sha256:088c5ebf4b4b558c8abfd167c9c4f9669c2f9070da3edd9c0157dc051d77ac5d"
+platforms.macos-x64.checksum = "sha256:41fa2bdfb77fa76d0f821d47bdc9c52285adb61a4c41ed21a902aee65d8de2b5"
+platforms.macos-arm64.checksum = "sha256:0a13c53d178d4cca22d2da220d5841c76cba0c39c220b789b64d752ae5d31864"
+
+[env]
+EDITOR = "nvim"
+VISUAL = "nvim"
+MANPAGER = "nvim +Man!"
+
+# man-db is only provisioned on minimal hosts without a system man.
+_.path = ["{{xdg_data_home}}/nvim/man-db/bin"]
+
+# Real commands, so scripts see the same aliases as interactive shells.
+[wrappers]
+vi = "nvim"
+vim = "nvim"
+vimdiff = { command = "nvim", args = ["-d"] }
+
+[dotfiles]
+"~/.config/nvim/init.lua" = { source = "init.lua", mode = "symlink" }

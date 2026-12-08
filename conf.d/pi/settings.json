@@ -17,7 +17,8 @@
   ],
   "lastChangelogVersion": "1.8.0",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.10"
+    "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.10",
+    "{\"source\":\"npm:@desek/pi-opentelemetry\",\"scope\":\"user\"}": "0.1.1"
   },
   "defaultProvider": "openai",
   "defaultModel": "gpt-6.2-astra",

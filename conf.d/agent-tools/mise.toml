@@ -1,9 +1,5 @@
 [tool_alias]
 cns = "github:thehumanworks/capnshell"
-relate = "github:relatedb/relate"
-lightpanda = "github:lightpanda-io/browser"
 
 [tools]
-relate = "latest"
 cns = "latest"
-lightpanda = { version = "latest", lazy = true, lazy_bins = ["lightpanda"] }

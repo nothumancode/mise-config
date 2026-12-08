@@ -2,13 +2,12 @@
 delta = "latest"
 difftastic = "latest"
 gh = "latest"
-hunk = "latest"
 git-lfs = "latest"
 lazygit = "latest"
 
 [shell_alias]
 gs = "git status"
-gd = "hunk diff"
+gd = "git diff"
 gc = "git commit"
 gp = "git push"
 

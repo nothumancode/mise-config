@@ -20,7 +20,7 @@
 onboarding = false
 
 # ── Theme: Vercel / Geist dark ───────────────────────────────────────────────
-# Same palette as the helix `vercel` theme and the tmux status line.
+# Same palette as Neovim's Geist theme and the tmux status line.
 # Agent state dots follow Vercel's deployment states: building = amber
 # (working), ready = green (done/idle), error = red (blocked).
 [theme]

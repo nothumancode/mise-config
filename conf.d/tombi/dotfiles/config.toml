@@ -1,4 +1,4 @@
-# User-wide Tombi config (TOML language server run by helix), symlinked to
+# User-wide Tombi config (TOML CLI), symlinked to
 # ~/.config/tombi/config.toml. Used for any TOML file whose project has no
 # .tombi.toml / tombi.toml / .config/tombi.toml / [tool.tombi] of its own.
 # Check which schema a file gets: `tombi lint -vv <file> 2>&1 | grep 'root schema'`.
@@ -6,9 +6,7 @@
 # The SchemaStore catalog (default) maps most files: Cargo.toml, pyproject.toml,
 # mise.toml, ... The entries below are matched first (first match wins) and fix
 # up mise: SchemaStore's `**/mise/conf.d/*.toml` also matches every TOML file in
-# conf.d subdirectories (tombi's `*` matches `/` too), e.g. the helix config in
-# ~/.config/mise/conf.d/helix/dotfiles, which would then be validated as mise
-# config.
+# conf.d subdirectories (tombi's `*` matches `/` too), e.g. herdr's config.
 #
 # Patterns: one with a `*` is matched against the file's absolute path (with
 # symlinks resolved), one without matches anywhere (`a/b.toml` = `**/a/b.toml`).

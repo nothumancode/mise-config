@@ -1,5 +1,7 @@
 [tools]
-gcloud = "latest"
+# 500+ MB, needed rarely (fnox gcp-kms only needs the ADC file it writes):
+# installed on the first `gcloud` call instead of by `mise install`/bootstrap.
+gcloud = { version = "latest", lazy = true }
 
 [env]
 CLOUDSDK_CORE_PROJECT = "default-rodat"

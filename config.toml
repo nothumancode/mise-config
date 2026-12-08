@@ -1,21 +1,20 @@
 [tools]
-1password = "2.43.0"
 age = "latest"
 fd = "latest"
 fzf = "latest"
-nu = "latest"
+jq = "latest"
 ripgrep = "latest"
 usage = "latest"
 
-# Each task skips when already up to date; wait_for + lock keep doppler:setup
-# before gh:setup -> ghe:setup while independent tasks run in parallel.
+# Each task skips when already up to date; lock enforces sequence
+# gh:setup -> ghe:setup while independent tasks run in parallel.
 [tasks.bootstrap]
 description = "Machine setup run by `mise bootstrap`"
 depends = [
-  "doppler:setup",
   "gh:setup",
   "ghe:setup",
   "bash:completions",
+  "nvim:setup",
   "skills:install",
 ]
 

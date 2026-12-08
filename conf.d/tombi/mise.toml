@@ -1,0 +1,6 @@
+# General TOML CLI and schemas for mise files (independent of the editor).
+[tools]
+tombi = "latest"
+
+[dotfiles]
+"~/.config/tombi" = { source = "dotfiles", mode = "symlink-each" }

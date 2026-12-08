@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+#MISE description="Install Neovim's pinned plugins, Tree-sitter parsers and Nix language tools"
+set -euo pipefail
+
+# nixd links against Nix itself; take it and nixfmt from the exact nixpkgs
+# revision the editor was configured with. Keep the GC roots local to Neovim.
+data=${XDG_DATA_HOME:-$HOME/.local/share}/nvim
+mkdir -p "$data"
+if command -v nix >/dev/null; then
+  lock="$HOME/.local/share/mise/nvim-nixos/flake.lock"
+  rev=$(jq -er '.nodes.nixpkgs.locked.rev' "$lock")
+  tools=(nixd nixfmt)
+  if ! command -v man >/dev/null || [[ -L "$data/man-db" ]]; then tools+=(man-db); fi
+  for tool in "${tools[@]}"; do
+    nix --extra-experimental-features 'nix-command flakes' build --out-link "$data/$tool" "github:NixOS/nixpkgs/$rev#$tool"
+  done
+else
+  echo 'nvim: install Nix and rerun mise nvim:setup for nixd/nixfmt support.' >&2
+fi
+
+here=$(dirname "$0")/../../conf.d/neovim
+if [[ -z ${CC:-} ]]; then
+  if [[ -x /usr/bin/cc ]]; then
+    export CC=/usr/bin/cc
+  else
+    export CC="$here/zig-cc"
+  fi
+fi
+
+# -l exits nonzero on assertion or startup errors; never open an interactive UI.
+nvim --headless -l "$here/parsers.lua"

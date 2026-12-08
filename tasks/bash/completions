@@ -8,13 +8,11 @@
 #MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/rex/latest/rex",
 #MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/uv/latest/*/uv",
 #MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/pnpm/latest/pnpm",
-#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/codex/latest/bin/codex",
 #MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/fnox/latest/fnox",
 #MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/doppler/latest/doppler",
 #MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/delta/latest/*/delta",
 #MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/ripgrep/latest/*/rg",
 #MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/fd/latest/*/fd",
-#MISE   "{{ env.MISE_DATA_DIR | default(value=xdg_data_home ~ '/mise', boolean=true) }}/installs/helix/latest/*/contrib/completion/hx.bash",
 #MISE ]
 #MISE outputs=[
 #MISE   "{{ env.BASH_COMPLETION_USER_DIR | default(value=xdg_data_home ~ '/bash-completion', boolean=true) }}/completions/*",
@@ -49,15 +47,8 @@ gen rex rex completion bash
 gen uv uv generate-shell-completion bash
 gen uvx uvx --generate-shell-completion bash
 gen pnpm pnpm completion bash
-gen codex codex completion bash
 gen fnox fnox completion bash
 gen doppler doppler completion bash
 gen delta delta --generate-completion bash
 gen rg rg --generate complete-bash
 gen fd fd --gen-completions bash
-
-# helix ships its completion script in the release archive
-if hx=$(command -v hx); then
-  src=$(dirname "$(realpath "$hx")")/contrib/completion/hx.bash
-  [[ -f $src ]] && cp -f "$src" "$dir/hx" && echo hx
-fi
