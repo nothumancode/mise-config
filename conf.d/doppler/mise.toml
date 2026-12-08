@@ -1,0 +1,6 @@
+[tools]
+doppler = "latest"
+
+[env]
+DOPPLER_PROJECT = "default"
+DOPPLER_CONFIG = "dev"

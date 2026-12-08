@@ -20,7 +20,7 @@ host=leadforensics.ghe.com
 if gh auth status -h "$host" >/dev/null 2>&1; then
   echo "already logged in to $host"
 else
-  fnox get -P lf GITHUB_ENTERPRISE_TOKEN | gh auth login -h "$host" --with-token
+  fnox get -P lf GH_TOKEN | gh auth login -h "$host" --with-token
 fi
 
 # setup-git pins the absolute gh path; only (re)write it when it differs

@@ -10,13 +10,7 @@ usage = "latest"
 # gh:setup -> ghe:setup while independent tasks run in parallel.
 [tasks.bootstrap]
 description = "Machine setup run by `mise bootstrap`"
-depends = [
-  "gh:setup",
-  "ghe:setup",
-  "bash:completions",
-  "nvim:setup",
-  "skills:install",
-]
+depends = ["gh:setup", "ghe:setup", "bash:completions", "nvim:setup"]
 
 [settings]
 experimental = true

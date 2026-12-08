@@ -1,0 +1,3 @@
+[wrappers.twg]
+command = "fnox"
+args = ["exec", "-P", "lf", "--", "mise", "x", "twg@latest", "--", "twg"]

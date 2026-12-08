@@ -11,6 +11,16 @@ gd = "git diff"
 gc = "git commit"
 gp = "git push"
 
+[wrappers.ghp]
+command = "fnox"
+args = ["exec", "-P", "dev", "--only", "GH_TOKEN", "--", "gh"]
+env = { GH_HOST = "github.com" }
+
+[wrappers.ghe]
+command = "fnox"
+args = ["exec", "-P", "lf", "--only", "GH_TOKEN", "--", "gh"]
+env = { GH_HOST = "leadforensics.ghe.com" }
+
 [dotfiles]
 "~/.config/git/config" = "config"
 # Without this file, git would write `git config --global` through the link above, into this repository.
