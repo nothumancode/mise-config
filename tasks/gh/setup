@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Login to github.com via the 'gh' CLI"
-#MISE tools={gh="latest", fnox="latest"}
+#MISE tools={gh="latest", fnox="latest", doppler="latest"}
 #MISE lock="gh-auth"
 #MISE sources=[
 #MISE   "{{ env.GH_CONFIG_DIR | default(value=xdg_config_home ~ '/gh', boolean=true) }}/hosts.yml",

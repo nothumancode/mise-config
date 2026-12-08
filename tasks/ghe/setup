@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Login to leadforensics.ghe.com via the 'gh' CLI"
-#MISE tools={gh="latest", fnox="latest"}
+#MISE tools={gh="latest", fnox="latest", doppler="latest"}
 #MISE wait_for=["gh:setup"]
 #MISE lock="gh-auth"
 #MISE sources=[

@@ -53,6 +53,10 @@ LOGFIRE_TOKEN = { value = "LOGFIRE_TOKEN", provider = "doppler", sync = { provid
 [daemon]
 enabled = true
 idle_timeout = "8h"
+# No cache_ttl/max_cache_ttl: entries live until the daemon exits or the config
+# changes. `fnox sync` rewrites the gcp-kms ciphertext here, which evicts them.
+share_across_commands = true
+socket_scope = "user"
 
 [proxy]
 egress = "strict"
