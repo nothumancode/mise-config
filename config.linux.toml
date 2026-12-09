@@ -7,6 +7,3 @@
 "apt:chromium" = "latest"
 "apt:libsecret-1-0" = "latest"
 "apt:libsecret-1-dev" = "latest"
-
-[dotfiles]
-"~/.bashrc/fnox" = { line = 'eval "$(fnox activate bash)"' }

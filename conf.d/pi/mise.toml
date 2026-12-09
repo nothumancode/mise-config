@@ -26,7 +26,7 @@ OTEL_LOG_TOOL_DETAILS = "1"
 OTEL_LOG_TOOL_CONTENT = "1"
 
 [dotfiles]
-"~/.pi/agent/settings.json" = "settings.json"
-"~/.pi/agent/model.json" = "models.json"
-"~/.pi/agent/open-tui.json" = "open-tui.json"
-"~/.pi/agent/mcp.json" = "mcp.json"
+"~/.pi/agent/settings.json" = { mode = "track" }
+"~/.pi/agent/model.json" = { mode = "track" }
+"~/.pi/agent/open-tui.json" = { mode = "track" }
+"~/.pi/agent/mcp.json" = { mode = "track" }

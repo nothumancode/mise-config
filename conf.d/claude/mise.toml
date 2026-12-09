@@ -9,10 +9,12 @@ args = ["run", "-p", "claude", "-c", "api", "--", "claude"]
 IS_SANDBOX = "1"
 
 [dotfiles]
+# ~/.claude.json is Claude Code's own state (rewritten constantly, per machine):
+# never tracked, only these keys are merged in.
 "~/.claude.json/onboarding" = { source = ".claude.json", merge = "missing" }
-"~/.claude/settings.json" = { source = "settings.json", mode = "symlink" }
-"~/.claude/settings.openrouter.json" = { source = "settings.openrouter.json", mode = "symlink" }
+"~/.claude/settings.json" = { mode = "track" }
+"~/.claude/settings.openrouter.json" = { mode = "track" }
 # User-scope MCP servers (Logfire). Deep-merged: other servers are left alone.
 "~/.claude.json/mcp" = { source = "mcp.json", merge = true }
 # otelHeadersHelper in settings.json: Logfire auth for telemetry export.
-"~/.local/bin/claude-otel-headers" = { source = "scripts/claude-otel-headers", mode = "symlink" }
+"~/.local/bin/claude-otel-headers" = { mode = "track" }

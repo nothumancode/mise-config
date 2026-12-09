@@ -21,6 +21,9 @@ minimum_release_age = "0d"
 install_layout = "identity"
 age.strict = false
 prereleases = true
+# Secret *names* in fnox proxy rules (~/.config/fnox/config.toml), not values:
+# without this, the pre-push secret scan refuses to publish that file.
+history.allow_secret_values = ["RADIUS_API_KEY", "LOGFIRE_TOKEN", "OPENROUTER_API_KEY"]
 
 [settings.npm]
 shell_out = true
@@ -36,4 +39,15 @@ bs = "bootstrap"
 bash_profile = "shims"
 
 [dotfiles]
-"~/.local/bin/bootstrap" = { source = "scripts/bootstrap", mode = "symlink" }
+# Track-only: each file lives where it is used and the history watcher
+# saves and syncs it (mise dot status). This directory is tracked too,
+# except *.local.toml files, which stay on each machine.
+"~/.config/mise" = { mode = "track" }
+"~/.local/bin/bootstrap" = { mode = "track" }
+
+[bootstrap.services.mise-history]
+builtin = "history-watch"
+
+[history]
+git_name = "{hostname}"
+git_email = "mise@{hostname}"

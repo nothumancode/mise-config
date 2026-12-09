@@ -5,5 +5,5 @@ tmux = "latest"
 ts = "tmux-sessionizer" # pick a repo/session and attach
 
 [dotfiles]
-"~/.config/tmux/tmux.conf" = { source = "tmux.conf", mode = "symlink" }
-"~/.local/bin/tmux-sessionizer" = { source = "scripts/tmux-sessionizer", mode = "symlink" }
+"~/.config/tmux/tmux.conf" = { mode = "track" }
+"~/.local/bin/tmux-sessionizer" = { mode = "track" }

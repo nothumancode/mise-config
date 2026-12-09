@@ -2,6 +2,6 @@
 herdr = "latest"
 
 [dotfiles]
-# herdr writes settings-UI changes into this file in place (through the link)
-"~/.config/herdr/config.toml" = { source = "config.toml", mode = "symlink" }
-"~/.pi/agent/extensions/herdr-agent-state.ts" = { source = "herdr-agent-state.ts", mode = "symlink" }
+# herdr writes settings-UI changes into this file; the watcher saves them
+"~/.config/herdr/config.toml" = { mode = "track" }
+"~/.pi/agent/extensions/herdr-agent-state.ts" = { mode = "track" }

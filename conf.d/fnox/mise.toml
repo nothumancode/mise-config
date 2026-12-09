@@ -3,4 +3,4 @@ fnox = "latest"
 1password = "latest"
 
 [dotfiles]
-"~/.config/fnox/config.toml" = { mode = "symlink", source = "config.toml" }
+"~/.config/fnox/config.toml" = { mode = "track" }

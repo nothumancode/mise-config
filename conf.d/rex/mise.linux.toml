@@ -25,6 +25,5 @@ fi
 '''
 
 # Vercel sandboxes: no systemd, so the first shell of each session starts the
-# server (scripts/rex-sandbox; elsewhere the line does nothing).
-[dotfiles]
-"~/.bashrc/rex-sandbox" = { line = '[ ! -e /run/vercel/share/sandbox-init ] || ~/.config/mise/conf.d/rex/scripts/rex-sandbox' }
+# server: the tracked ~/.bashrc (conf.d/bash) runs scripts/rex-sandbox, and
+# elsewhere that line does nothing.

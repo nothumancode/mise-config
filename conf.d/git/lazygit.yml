@@ -1,8 +1,0 @@
-disableStartupPopups: true
-notARepository: quit
-gui:
-  nerdFontsVersion: ""
-git:
-  pagers:
-    - colorArg: always
-      pager: delta --paging=never

@@ -48,4 +48,4 @@ vim = "nvim"
 vimdiff = { command = "nvim", args = ["-d"] }
 
 [dotfiles]
-"~/.config/nvim/init.lua" = { source = "init.lua", mode = "symlink" }
+"~/.config/nvim/init.lua" = { mode = "track" }

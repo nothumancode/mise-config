@@ -22,10 +22,11 @@ args = ["exec", "-P", "lf", "--only", "GH_TOKEN", "--", "gh"]
 env = { GH_HOST = "leadforensics.ghe.com" }
 
 [dotfiles]
-"~/.config/git/config" = "config"
-# Without this file, git would write `git config --global` through the link above, into this repository.
+"~/.config/git/config" = { mode = "track" }
+# Without this file, `git config --global` would write into the tracked
+# ~/.config/git/config above and sync to every machine. Not tracked.
 "~/.gitconfig" = { content = "# Machine-local git settings (`git config --global`). Shared settings: ~/.config/git/config.\n", create_if_missing = true }
-"~/.config/git/ignore" = "ignore"
-"~/.config/lazygit/config.yml" = "lazygit.yml"
-# gh rewrites its config (`gh config set`, `gh alias set`): own these keys, leave the rest.
-"~/.config/gh/config.yml/home" = { source = "gh.yml", merge = true }
+"~/.config/git/ignore" = { mode = "track" }
+"~/.config/lazygit/config.yml" = { mode = "track" }
+# The file only: hosts.yml next to it holds tokens and must never be tracked.
+"~/.config/gh/config.yml" = { mode = "track" }

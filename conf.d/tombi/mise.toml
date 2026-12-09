@@ -3,4 +3,4 @@
 tombi = "latest"
 
 [dotfiles]
-"~/.config/tombi" = { source = "dotfiles", mode = "symlink-each" }
+"~/.config/tombi" = { mode = "track" }

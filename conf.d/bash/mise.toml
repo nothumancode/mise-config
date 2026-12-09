@@ -2,8 +2,12 @@
 oh-my-posh = "latest"
 
 [dotfiles]
-"~/.inputrc" = { source = "inputrc", mode = "symlink" }
-"~/.config/bash/rc.bash" = { source = "rc.bash", mode = "symlink" }
-"~/.config/oh-my-posh/vercel.omp.toml" = { source = "vercel.omp.toml", mode = "symlink" }
+"~/.inputrc" = { mode = "track" }
 # vi mode, history, completion, fzf, prompt: on top of Debian's ~/.bashrc
-"~/.bashrc/source-rc" = { line = "[[ -f ~/.config/bash/rc.bash ]] && . ~/.config/bash/rc.bash", position = "prepend" }
+"~/.config/bash/rc.bash" = { mode = "track" }
+"~/.config/oh-my-posh/vercel.omp.toml" = { mode = "track" }
+# Linux only (macOS uses zsh). ~/.bashrc sources rc.bash first, then runs
+# fnox activation and the Vercel sandbox line (conf.d/rex); ~/.bash_profile
+# sources ~/.bashrc and holds mise's shims activation.
+"~/.bashrc" = { mode = "track", variants = [{ os = "linux" }] }
+"~/.bash_profile" = { mode = "track", variants = [{ os = "linux" }] }
