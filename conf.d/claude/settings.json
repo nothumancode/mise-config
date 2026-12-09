@@ -17,7 +17,11 @@
     "OTEL_METRICS_INCLUDE_REPOSITORY": "true"
   },
   "otelHeadersHelper": "~/.local/bin/claude-otel-headers",
-  "attribution": false,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "permissions": {
     "defaultMode": "auto"
   },
